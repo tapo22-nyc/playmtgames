@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-K3D0KKNXS2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-K3D0KKNXS2');
+</script>
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NGH76BBT');</script>
+<!-- End Google Tag Manager -->
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sudoku | MT Games</title>
+<meta name="description" content="Play 6×6 Sudoku puzzles — Easy, Medium, and Hard — on MT Games." />
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    background: #f8fafc;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #111827;
+    padding: 28px 20px 64px;
+  }
+
+  .page-wrap { max-width: 520px; margin: 0 auto; }
+
+  /* ── Shared header ── */
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+  }
+
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+
+  .logo-img { height: 36px; width: auto; object-fit: contain; }
+
+  .logo-text {
+    font-size: 1.05rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #f72585, #7209b7, #4cc9f0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .header-actions { display: flex; align-items: center; gap: 10px; }
+
+  .nav-link {
+    color: #6b7280;
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .nav-link:hover { color: #2563eb; }
+
+  /* ════════════════════════════════════════
+     SCREEN 1 — Difficulty Selection
+  ════════════════════════════════════════ */
+  #screen-difficulty { display: block; }
+  #screen-game       { display: none;  }
+
+  .diff-hero {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .diff-hero-title {
+    font-size: clamp(1.8rem, 6vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .diff-hero-sub {
+    font-size: 0.92rem;
+    color: #6b7280;
+    line-height: 1.7;
+  }
+
+  .diff-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .diff-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    padding: 24px 22px;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.18s, background 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    position: relative;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .diff-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    border-radius: 18px 0 0 18px;
+  }
+
+  .diff-card:hover, .diff-card:active {
+    transform: translateY(-3px);
+    background: #f8fafc;
+    border-color: #d1d5db;
+  }
+
+  .diff-card.easy-card::before   { background: linear-gradient(180deg, #06d6a0, #118ab2); }
+  .diff-card.medium-card::before { background: linear-gradient(180deg, #ffd166, #ef476f); }
+  .diff-card.hard-card::before   { background: linear-gradient(180deg, #f72585, #7209b7); }
+
+  .diff-card-icon { font-size: 2rem; flex-shrink: 0; }
+  .diff-card-body { flex: 1; }
+
+  .diff-card-name {
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+    color: #111827;
+  }
+
+  .diff-card-hint {
+    font-size: 0.8rem;
+    color: #6b7280;
+    line-height: 1.5;
+  }
+
+  .diff-card-arrow {
+    font-size: 1.2rem;
+    color: #9ca3af;
+    flex-shrink: 0;
+  }
+
+  /* ════════════════════════════════════════
+     SCREEN 2 — Game
+  ════════════════════════════════════════ */
+
+  /* ── Timer bar ── */
+  .timer-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 10px 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+
+  .timer-icon { font-size: 0.9rem; opacity: 0.65; }
+
+  .timer-label {
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    color: #9ca3af;
+    font-weight: 800;
+  }
+
+  .timer-value {
+    margin-left: auto;
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #2563eb;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+
+  /* ── 6×6 Sudoku grid ── */
+  .grid-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .sudoku-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    border: 3px solid #2563eb;
+    border-radius: 6px;
+    overflow: hidden;
+    width: min(354px, 90vw);
+    aspect-ratio: 1 / 1;
+  }
+
+  .sudoku-cell {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(1rem, 4.2vw, 1.35rem);
+    font-weight: 700;
+    cursor: pointer;
+    border-right: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+    background: #fafafa;
+    transition: background 0.12s;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* 2×3 box — vertical separator after col 2 */
+  .sudoku-cell:nth-child(6n+3) {
+    border-right: 2px solid #2563eb;
+  }
+
+  /* 2×3 box — horizontal separator after rows 1 and 3 */
+  .sudoku-cell:nth-child(n+7):nth-child(-n+12),
+  .sudoku-cell:nth-child(n+19):nth-child(-n+24) {
+    border-bottom: 2px solid #2563eb;
+  }
+
+  .sudoku-cell.given {
+    background: #dbeafe;
+    color: #1d4ed8;
+    cursor: default;
+    font-weight: 800;
+  }
+
+  .sudoku-cell.editable { color: #111827; }
+
+  .sudoku-cell.editable:hover,
+  .sudoku-cell.editable:active { background: #f0f9ff; }
+
+  .sudoku-cell.selected {
+    background: rgba(114,9,183,0.32) !important;
+    box-shadow: inset 0 0 0 2px rgba(114,9,183,0.8);
+  }
+
+  .sudoku-cell.error-cell {
+    background: rgba(239,71,111,0.2) !important;
+    color: #ef476f !important;
+  }
+
+  .sudoku-cell.correct-cell {
+    background: rgba(6,214,160,0.14) !important;
+    color: #06d6a0 !important;
+  }
+
+  .sudoku-cell.hint-cell {
+    background: rgba(255,209,102,0.18) !important;
+    color: #ffd166 !important;
+    font-weight: 800;
+  }
+
+  /* ── Number buttons 1–6 ── */
+  .numpad {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .num-btn {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    font-size: clamp(1rem, 4vw, 1.3rem);
+    font-weight: 800;
+    color: #111827;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  .num-btn:hover   { background: #e5e7eb; border-color: #d1d5db; }
+  .num-btn:active  { transform: scale(0.93); }
+
+  /* ── Hint row ── */
+  .hint-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .btn-hint {
+    flex: 1;
+    padding: 11px 14px;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    background: #fffbeb;
+    color: #d97706;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: background 0.15s, opacity 0.2s, transform 0.1s;
+    -webkit-tap-highlight-color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn-hint:hover:not(:disabled)  { background: #fef3c7; }
+  .btn-hint:active:not(:disabled) { transform: scale(0.97); }
+  .btn-hint:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    border-color: #e5e7eb;
+    background: #f3f4f6;
+    color: #9ca3af;
+  }
+
+  .hint-count {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #6b7280;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .hint-count.zero { color: #ef476f; }
+
+  /* ── Action buttons ── */
+  .action-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .btn-action {
+    flex: 1;
+    padding: 13px 12px;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: opacity 0.2s, transform 0.12s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn-action:hover  { opacity: 0.88; transform: translateY(-1px); }
+  .btn-action:active { transform: scale(0.97); }
+  .btn-check  { background: #2563eb; color: #fff; box-shadow: 0 2px 8px rgba(37,99,235,0.25); }
+  .btn-reset  { background: #f3f4f6; border: 1px solid #e5e7eb; color: #374151; }
+
+  /* ── Feedback message ── */
+  .game-message {
+    display: none;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-align: center;
+    line-height: 1.55;
+  }
+
+  .game-message.success {
+    display: block;
+    background: #dcfce7;
+    border: 1px solid #bbf7d0;
+    color: #15803d;
+  }
+
+  .game-message.error {
+    display: block;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+  }
+
+  .game-message.info {
+    display: block;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #d97706;
+  }
+
+  /* ── User modal ── */
+  .user-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 900;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .user-modal-overlay.show { display: flex; }
+
+  .user-modal-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    padding: 36px 28px;
+    max-width: 380px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.12);
+  }
+
+  .user-modal-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: #111827;
+  }
+
+  .user-modal-copy {
+    font-size: 0.86rem;
+    color: #6b7280;
+    margin-bottom: 22px;
+    line-height: 1.6;
+  }
+
+  .username-input {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+    color: #111827;
+    font-size: 1rem;
+    font-family: inherit;
+    margin-bottom: 10px;
+    outline: none;
+    transition: border-color 0.2s;
+    text-align: center;
+  }
+
+  .username-input:focus { border-color: #2563eb; }
+
+  .user-modal-error {
+    font-size: 0.78rem;
+    color: #ef476f;
+    min-height: 20px;
+    margin-bottom: 10px;
+  }
+
+  .btn-primary {
+    width: 100%;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.4px;
+    transition: background 0.2s;
+    box-shadow: 0 2px 8px rgba(37,99,235,0.25);
+  }
+
+  .btn-primary:hover { background: #1d4ed8; }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* ── Auth Modal ── */
+  .auth-modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:9999; align-items:center; justify-content:center; padding:20px; }
+  .auth-modal-overlay.open { display:flex; }
+  .auth-modal-card { background:#fff; border-radius:18px; padding:32px 28px; max-width:400px; width:100%; box-shadow:0 20px 60px rgba(0,0,0,0.2); }
+  .auth-modal-title { font-size:1.3rem; font-weight:800; color:#111827; margin-bottom:6px; line-height:1.3; }
+  .auth-modal-copy  { font-size:0.9rem; color:#6b7280; line-height:1.6; margin-bottom:18px; }
+  .auth-modal-input { width:100%; padding:12px 14px; border:1.5px solid #d1d5db; border-radius:10px; font-size:1rem; font-family:inherit; margin-bottom:10px; outline:none; transition:border-color 0.2s; box-sizing:border-box; }
+  .auth-modal-input:focus { border-color:#2563eb; }
+  .auth-modal-error { min-height:18px; color:#dc2626; font-size:0.85rem; margin-bottom:10px; line-height:1.4; }
+  .auth-modal-btn { width:100%; padding:13px; background:linear-gradient(135deg,#2563eb,#4f46e5); color:#fff; border:none; border-radius:10px; font-size:1rem; font-family:inherit; font-weight:700; cursor:pointer; transition:opacity 0.2s; }
+  .auth-modal-btn:hover { opacity:0.92; }
+  .auth-modal-btn:disabled { opacity:0.5; cursor:not-allowed; }
+  .auth-modal-back-link { display:inline-block; margin-top:12px; font-size:0.85rem; color:#2563eb; cursor:pointer; text-decoration:underline; }
+  /* Header auth items */
+  .header-auth-status { font-size:0.8rem; font-weight:700; color:#2563eb; }
+  .header-auth-btn { background:none; border:1px solid #d1d5db; border-radius:8px; padding:6px 12px; font-size:0.82rem; font-weight:600; font-family:inherit; cursor:pointer; color:#374151; transition:background 0.15s; }
+  .header-auth-btn:hover { background:#f3f4f6; color:#2563eb; }
+</style>
+</head>
+<body>
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NGH76BBT"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<!-- MT Games Auth Modal -->
+<div class="auth-modal-overlay" id="authModal">
+  <div class="auth-modal-card">
+    <div id="authStep1">
+      <div class="auth-modal-title">Secure your MT Games account</div>
+      <p class="auth-modal-copy">Add your email for verification</p>
+      <input class="auth-modal-input" id="authUsername" type="text" placeholder="Username" maxlength="24" autocomplete="username" autocapitalize="none" spellcheck="false" />
+      <input class="auth-modal-input" id="authEmail" type="email" placeholder="Email address" maxlength="120" autocomplete="email" />
+      <div class="auth-modal-error" id="authStep1Error"></div>
+      <button class="auth-modal-btn" id="authSendBtn" onclick="authSendCode()">Send Code</button>
+    </div>
+    <div id="authStep2" style="display:none;">
+      <div class="auth-modal-title">Enter verification code</div>
+      <p class="auth-modal-copy">We sent a 6-digit code to your email.</p>
+      <input class="auth-modal-input" id="authOtp" type="text" placeholder="6-digit code" maxlength="6" inputmode="numeric" autocomplete="one-time-code" />
+      <div class="auth-modal-error" id="authStep2Error"></div>
+      <button class="auth-modal-btn" id="authVerifyBtn" onclick="authVerifyCode()">Verify &amp; Continue</button>
+      <span class="auth-modal-back-link" onclick="authBackToStep1()">Change email</span>
+    </div>
+  </div>
+</div>
+
+<!-- placeholder kept for layout; real modal is authModal above -->
+<div style="display:none;" id="userModal">
+  <div class="user-modal-card">
+    <button class="btn-primary" id="usernameBtn">Continue →</button>
+  </div>
+</div>
+
+<div class="page-wrap">
+
+  <!-- Shared header -->
+  <header class="page-header">
+    <a href="index.html" class="logo-wrap" onclick="trackClick('sudoku_logo_click')">
+      <img src="mtgames_logo.png" alt="MT Games" class="logo-img" />
+      <span class="logo-text">MT Games</span>
+    </a>
+    <div class="header-actions">
+      <a href="sudoku_leaderboard.html" class="nav-link" onclick="trackClick('sudoku_header_to_lb')">🏆 Rankings</a>
+      <span class="header-auth-status" id="navAuthStatus" style="display:none;"></span>
+      <button class="header-auth-btn" id="navSignIn" onclick="openAuthModal()">🔑 Sign In</button>
+      <button class="header-auth-btn" id="navLogout" onclick="logoutUser()" style="display:none;">🚪 Logout</button>
+    </div>
+  </header>
+
+  <!-- ══ SCREEN 1: Difficulty Selection ══ -->
+  <div id="screen-difficulty">
+    <div class="diff-hero">
+      <h1 class="diff-hero-title">Sudoku Arena</h1>
+      <p class="diff-hero-sub">Choose your difficulty to begin.<br>A random puzzle will be assigned each round.</p>
+    </div>
+
+    <div class="diff-cards">
+
+      <div class="diff-card easy-card" onclick="startGame('easy')" role="button" tabindex="0">
+        <div class="diff-card-icon">✅</div>
+        <div class="diff-card-body">
+          <div class="diff-card-name">Easy</div>
+          <div class="diff-card-hint">More cells filled in — great for warming up.</div>
+        </div>
+        <div class="diff-card-arrow">›</div>
+      </div>
+
+      <div class="diff-card medium-card" onclick="startGame('medium')" role="button" tabindex="0">
+        <div class="diff-card-icon">⚡</div>
+        <div class="diff-card-body">
+          <div class="diff-card-name">Medium</div>
+          <div class="diff-card-hint">Fewer clues — tests your deduction skills.</div>
+        </div>
+        <div class="diff-card-arrow">›</div>
+      </div>
+
+      <div class="diff-card hard-card" onclick="startGame('hard')" role="button" tabindex="0">
+        <div class="diff-card-icon">🔥</div>
+        <div class="diff-card-body">
+          <div class="diff-card-name">Hard</div>
+          <div class="diff-card-hint">Minimal clues — only for the sharpest minds.</div>
+        </div>
+        <div class="diff-card-arrow">›</div>
+      </div>
+
+    </div>
+  </div><!-- /screen-difficulty -->
+
+  <!-- ══ SCREEN 2: Game ══ -->
+  <div id="screen-game">
+
+    <!-- Timer -->
+    <div class="timer-bar">
+      <span class="timer-icon">⏱</span>
+      <span class="timer-label">Time</span>
+      <span class="timer-value" id="timerDisplay">0:00</span>
+    </div>
+
+    <!-- 6×6 Grid -->
+    <div class="grid-wrap">
+      <div class="sudoku-grid" id="sudokuGrid"></div>
+    </div>
+
+    <!-- Number buttons 1–6 -->
+    <div class="numpad">
+      <button class="num-btn" onclick="tapNumber(1)">1</button>
+      <button class="num-btn" onclick="tapNumber(2)">2</button>
+      <button class="num-btn" onclick="tapNumber(3)">3</button>
+      <button class="num-btn" onclick="tapNumber(4)">4</button>
+      <button class="num-btn" onclick="tapNumber(5)">5</button>
+      <button class="num-btn" onclick="tapNumber(6)">6</button>
+    </div>
+
+    <!-- Hint row -->
+    <div class="hint-row">
+      <button class="btn-hint" id="hintBtn" onclick="useHint()">💡 Use Hint</button>
+      <span class="hint-count" id="hintCount">Hints left: 3</span>
+    </div>
+
+    <!-- Check + Reset -->
+    <div class="action-row">
+      <button class="btn-action btn-check" onclick="checkSolution()">✓ Check Solution</button>
+      <button class="btn-action btn-reset"  onclick="resetPuzzle()">↺ Reset</button>
+    </div>
+
+    <!-- Feedback message -->
+    <div class="game-message" id="gameMessage"></div>
+
+  </div><!-- /screen-game -->
+
+</div><!-- /page-wrap -->
+
+<script>
+  // ── Constants ──────────────────────────────────────────────
+  const USER_ID_KEY   = 'mtgames_user_id';
+  const USER_NAME_KEY = 'mtgames_user_name';
+  let pendingAction = null;
+  const GRID_SIZE     = 6;
+  const MAX_HINTS     = 3;
+
+  // ── 6×6 Puzzle data ─────────────────────────────────────────
+  const PUZZLES = {
+    easy: [
+      // Puzzle 1 — Grid A
+      [
+        [1,0,0,4,0,6],
+        [0,5,0,0,2,3],
+        [2,0,1,0,6,0],
+        [0,6,0,2,0,1],
+        [3,0,5,0,4,0],
+        [6,4,0,3,1,0]
+      ],
+      [
+        [1,2,3,4,5,6],
+        [4,5,6,1,2,3],
+        [2,3,1,5,6,4],
+        [5,6,4,2,3,1],
+        [3,1,5,6,4,2],
+        [6,4,2,3,1,5]
+      ],
+      // Puzzle 2 — Grid B
+      [
+        [1,3,0,4,0,5],
+        [4,0,5,0,3,2],
+        [0,4,0,5,1,0],
+        [5,0,6,0,4,0],
+        [0,5,0,6,2,0],
+        [6,0,1,0,0,4]
+      ],
+      [
+        [1,3,2,4,6,5],
+        [4,6,5,1,3,2],
+        [2,4,3,5,1,6],
+        [5,1,6,2,4,3],
+        [3,5,4,6,2,1],
+        [6,2,1,3,5,4]
+      ],
+      // Puzzle 3 — Grid C
+      [
+        [2,0,4,0,6,5],
+        [3,6,0,2,0,4],
+        [0,2,3,0,5,0],
+        [4,0,0,1,2,3],
+        [5,0,1,0,4,0],
+        [0,4,0,5,3,0]
+      ],
+      [
+        [2,1,4,3,6,5],
+        [3,6,5,2,1,4],
+        [1,2,3,4,5,6],
+        [4,5,6,1,2,3],
+        [5,3,1,6,4,2],
+        [6,4,2,5,3,1]
+      ]
+    ],
+    medium: [
+      // Puzzle 1 — Grid A
+      [
+        [1,0,0,0,0,6],
+        [0,0,6,1,0,0],
+        [0,3,0,0,6,0],
+        [5,0,0,0,3,0],
+        [0,0,5,6,0,0],
+        [6,0,0,0,1,5]
+      ],
+      [
+        [1,2,3,4,5,6],
+        [4,5,6,1,2,3],
+        [2,3,1,5,6,4],
+        [5,6,4,2,3,1],
+        [3,1,5,6,4,2],
+        [6,4,2,3,1,5]
+      ],
+      // Puzzle 2 — Grid B
+      [
+        [0,3,0,0,6,0],
+        [4,0,0,1,0,0],
+        [0,0,3,0,0,6],
+        [0,1,0,0,4,0],
+        [3,0,0,6,0,0],
+        [6,0,1,0,0,4]
+      ],
+      [
+        [1,3,2,4,6,5],
+        [4,6,5,1,3,2],
+        [2,4,3,5,1,6],
+        [5,1,6,2,4,3],
+        [3,5,4,6,2,1],
+        [6,2,1,3,5,4]
+      ],
+      // Puzzle 3 — Grid C
+      [
+        [0,1,0,3,0,0],
+        [3,0,5,0,0,4],
+        [0,0,0,4,5,0],
+        [0,5,6,0,0,0],
+        [5,3,0,0,4,0],
+        [0,0,2,0,3,0]
+      ],
+      [
+        [2,1,4,3,6,5],
+        [3,6,5,2,1,4],
+        [1,2,3,4,5,6],
+        [4,5,6,1,2,3],
+        [5,3,1,6,4,2],
+        [6,4,2,5,3,1]
+      ]
+    ],
+    hard: [
+      // Puzzle 1 — Grid A
+      [
+        [0,0,3,0,0,0],
+        [0,5,0,1,0,0],
+        [0,0,0,0,6,4],
+        [5,0,4,0,0,0],
+        [0,0,0,6,0,2],
+        [6,4,0,0,0,0]
+      ],
+      [
+        [1,2,3,4,5,6],
+        [4,5,6,1,2,3],
+        [2,3,1,5,6,4],
+        [5,6,4,2,3,1],
+        [3,1,5,6,4,2],
+        [6,4,2,3,1,5]
+      ],
+      // Puzzle 2 — Grid B
+      [
+        [1,0,0,0,0,5],
+        [0,0,5,0,3,0],
+        [0,4,0,0,1,0],
+        [0,1,0,2,0,0],
+        [3,0,0,0,0,1],
+        [0,2,0,0,5,0]
+      ],
+      [
+        [1,3,2,4,6,5],
+        [4,6,5,1,3,2],
+        [2,4,3,5,1,6],
+        [5,1,6,2,4,3],
+        [3,5,4,6,2,1],
+        [6,2,1,3,5,4]
+      ],
+      // Puzzle 3 — Grid C
+      [
+        [2,0,0,0,6,0],
+        [0,0,5,2,0,0],
+        [0,2,0,0,0,6],
+        [4,0,0,0,2,0],
+        [0,3,0,6,0,0],
+        [0,0,2,0,3,0]
+      ],
+      [
+        [2,1,4,3,6,5],
+        [3,6,5,2,1,4],
+        [1,2,3,4,5,6],
+        [4,5,6,1,2,3],
+        [5,3,1,6,4,2],
+        [6,4,2,5,3,1]
+      ]
+    ]
+  };
+
+  // ── Game state ──────────────────────────────────────────────
+  let currentDifficulty = 'easy';
+  let currentPuzzleNum  = 1;
+  let lastPuzzleNum     = null;
+  let playerGrid        = [];
+  let givenGrid         = [];
+  let selectedCell      = null;
+  let timerInterval     = null;
+  let startTime         = null;
+  let attemptsCount     = 0;
+  let puzzleSolved      = false;
+  let hintsLeft         = MAX_HINTS;
+  let hintsUsed         = 0;
+
+  // ── User helpers ────────────────────────────────────────────
+  function getCurrentUser() {
+    return { id: localStorage.getItem(USER_ID_KEY), name: localStorage.getItem(USER_NAME_KEY) };
+  }
+
+  function showUsernameModal() { openAuthModal(); }
+  function hideUsernameModal() { closeAuthModal(); }
+
+  // ── Tracking ────────────────────────────────────────────────
+  function trackClick(buttonName, metadata = {}) {
+    const { id: userId, name: userName } = getCurrentUser();
+    fetch('/api/track-click', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
+      body: JSON.stringify({
+        user_id:        userId ? Number(userId) : null,
+        user_name:      userName || null,
+        event_name:     'button_click',
+        button_name:    buttonName,
+        page_name:      'sudoku.html',
+        page_url:       window.location.pathname,
+        event_metadata: { difficulty: currentDifficulty, puzzle_number: currentPuzzleNum, ...metadata }
+      })
+    }).catch(() => {});
+  }
+
+  // ── Screen switching ─────────────────────────────────────────
+  function showScreen(name) {
+    document.getElementById('screen-difficulty').style.display = name === 'difficulty' ? 'block' : 'none';
+    document.getElementById('screen-game').style.display       = name === 'game'       ? 'block' : 'none';
+  }
+
+  // ── Start game after difficulty chosen ───────────────────────
+  function startGame(diff) {
+    currentDifficulty = diff;
+    lastPuzzleNum = null;
+    trackClick('sudoku_select_difficulty', { difficulty: diff });
+    showScreen('game');
+    loadNextPuzzle();
+  }
+
+  // ── Pick a random puzzle, avoiding immediate repeat ──────────
+  function pickRandomPuzzle() {
+    const options = [1, 2, 3].filter(n => n !== lastPuzzleNum);
+    const pick    = options[Math.floor(Math.random() * options.length)];
+    lastPuzzleNum = pick;
+    return pick;
+  }
+
+  // ── Load next random puzzle (same difficulty) ────────────────
+  function loadNextPuzzle() {
+    loadPuzzle(currentDifficulty, pickRandomPuzzle());
+  }
+
+  // ── Load a specific puzzle ───────────────────────────────────
+  function loadPuzzle(difficulty, puzzleNum) {
+    puzzleSolved      = false;
+    attemptsCount     = 0;
+    selectedCell      = null;
+    currentPuzzleNum  = puzzleNum;
+    hideMessage();
+    stopTimer();
+    document.getElementById('timerDisplay').textContent = '0:00';
+
+    const { puzzle } = getPuzzleData(difficulty, puzzleNum);
+    playerGrid = puzzle.map(row => [...row]);
+    givenGrid  = puzzle.map(row => row.map(v => v !== 0));
+
+    resetHints();
+    renderGrid();
+    startTimer();
+    trackClick('sudoku_load_puzzle', { difficulty, puzzle_number: puzzleNum });
+  }
+
+  function getPuzzleData(difficulty, puzzleNum) {
+    const list = PUZZLES[difficulty];
+    const idx  = (puzzleNum - 1) * 2;
+    return { puzzle: list[idx], solution: list[idx + 1] };
+  }
+
+  // ── Render grid ──────────────────────────────────────────────
+  function renderGrid() {
+    const grid = document.getElementById('sudokuGrid');
+    grid.innerHTML = '';
+    for (let r = 0; r < GRID_SIZE; r++) {
+      for (let c = 0; c < GRID_SIZE; c++) {
+        const cell = document.createElement('div');
+        cell.className = 'sudoku-cell ' + (givenGrid[r][c] ? 'given' : 'editable');
+        cell.dataset.row = r;
+        cell.dataset.col = c;
+        cell.textContent = playerGrid[r][c] !== 0 ? playerGrid[r][c] : '';
+        if (!givenGrid[r][c]) {
+          cell.addEventListener('click', () => selectCell(r, c));
+        }
+        grid.appendChild(cell);
+      }
+    }
+  }
+
+  function getCellEl(row, col) {
+    return document.querySelector(`.sudoku-cell[data-row="${row}"][data-col="${col}"]`);
+  }
+
+  // ── Select a cell ────────────────────────────────────────────
+  function selectCell(row, col) {
+    if (givenGrid[row][col] || puzzleSolved) return;
+    if (selectedCell) {
+      getCellEl(selectedCell.row, selectedCell.col)?.classList.remove('selected');
+    }
+    selectedCell = { row, col };
+    getCellEl(row, col)?.classList.add('selected');
+  }
+
+  // ── Tap a number button ──────────────────────────────────────
+  function tapNumber(n) {
+    if (!selectedCell || puzzleSolved) return;
+    const { row, col } = selectedCell;
+    if (givenGrid[row][col]) return;
+    playerGrid[row][col] = n;
+    const el = getCellEl(row, col);
+    if (el) {
+      el.textContent = n;
+      el.classList.remove('error-cell', 'correct-cell', 'hint-cell');
+    }
+    hideMessage();
+    trackClick('sudoku_tap_number', { number: n });
+  }
+
+  // ── Hints ────────────────────────────────────────────────────
+  function resetHints() {
+    hintsLeft = MAX_HINTS;
+    hintsUsed = 0;
+    updateHintUI();
+  }
+
+  function updateHintUI() {
+    const btn   = document.getElementById('hintBtn');
+    const count = document.getElementById('hintCount');
+    if (btn) btn.disabled = hintsLeft <= 0 || puzzleSolved;
+    if (count) {
+      count.textContent = `Hints left: ${hintsLeft}`;
+      count.className   = 'hint-count' + (hintsLeft === 0 ? ' zero' : '');
+    }
+  }
+
+  function useHint() {
+    if (hintsLeft <= 0 || puzzleSolved) return;
+
+    const { solution } = getPuzzleData(currentDifficulty, currentPuzzleNum);
+
+    // Collect all empty editable cells
+    const emptyCells = [];
+    for (let r = 0; r < GRID_SIZE; r++) {
+      for (let c = 0; c < GRID_SIZE; c++) {
+        if (!givenGrid[r][c] && playerGrid[r][c] === 0) {
+          emptyCells.push({ r, c });
+        }
+      }
+    }
+
+    if (emptyCells.length === 0) {
+      showMessage('info', 'No empty cells left for a hint.');
+      return;
+    }
+
+    // Pick a random empty cell and fill it
+    const { r, c } = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+    const val = solution[r][c];
+    playerGrid[r][c] = val;
+
+    const el = getCellEl(r, c);
+    if (el) {
+      el.textContent = val;
+      el.classList.remove('error-cell', 'correct-cell', 'selected');
+      el.classList.add('hint-cell');
+    }
+
+    if (selectedCell && selectedCell.row === r && selectedCell.col === c) {
+      selectedCell = null;
+    }
+
+    hintsUsed++;
+    hintsLeft--;
+    updateHintUI();
+    hideMessage();
+
+    trackClick('sudoku_use_hint', { hints_used: hintsUsed, row: r, col: c, value: val });
+    saveHint(r, c, val);
+  }
+
+  async function saveHint(row, col, value) {
+    const { id: userId } = getCurrentUser();
+    if (!userId) return;
+    try {
+      await fetch('/api/save-sudoku-hint', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          user_id:           Number(userId),
+          puzzle_id:         null,
+          difficulty:        currentDifficulty,
+          puzzle_number:     currentPuzzleNum,
+          hints_used_so_far: hintsUsed,
+          hinted_row:        row,
+          hinted_col:        col,
+          hinted_value:      value
+        })
+      });
+    } catch (err) {
+      console.warn('Could not save hint:', err);
+    }
+  }
+
+  // ── Timer ────────────────────────────────────────────────────
+  function startTimer() {
+    stopTimer();
+    startTime = Date.now();
+    timerInterval = setInterval(() => {
+      const s = Math.floor((Date.now() - startTime) / 1000);
+      document.getElementById('timerDisplay').textContent =
+        `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    }, 500);
+  }
+
+  function stopTimer() {
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  }
+
+  function getElapsed() {
+    return startTime ? Math.floor((Date.now() - startTime) / 1000) : 0;
+  }
+
+  // ── Check solution ───────────────────────────────────────────
+  function checkSolution() {
+    if (puzzleSolved) return;
+    const { id: userId } = getCurrentUser();
+    if (!userId) {
+      requireLogin(function() { checkSolution(); });
+      return;
+    }
+    attemptsCount++;
+    trackClick('sudoku_check_solution', { attempt: attemptsCount });
+
+    const { solution } = getPuzzleData(currentDifficulty, currentPuzzleNum);
+    let allFilled  = true;
+    let allCorrect = true;
+
+    for (let r = 0; r < GRID_SIZE; r++) {
+      for (let c = 0; c < GRID_SIZE; c++) {
+        const el = getCellEl(r, c);
+        if (!el || givenGrid[r][c]) continue;
+        el.classList.remove('error-cell', 'correct-cell');
+        if (playerGrid[r][c] === 0) { allFilled = false; continue; }
+        if (playerGrid[r][c] === solution[r][c]) {
+          el.classList.add('correct-cell');
+        } else {
+          el.classList.add('error-cell');
+          allCorrect = false;
+        }
+      }
+    }
+
+    if (!allFilled) {
+      showMessage('error', '⚠️ Some cells are still empty. Fill in all cells before checking.');
+      return;
+    }
+
+    if (!allCorrect) {
+      showMessage('error', `❌ Some cells are incorrect — keep going! (Check #${attemptsCount})`);
+      saveAttempt(false, null);
+      return;
+    }
+
+    puzzleSolved = true;
+    stopTimer();
+    updateHintUI();
+    const elapsed = getElapsed();
+    saveAttempt(true, elapsed);
+    trackClick('sudoku_solved', { time_seconds: elapsed, attempts: attemptsCount });
+    startSuccessCountdown(elapsed);
+  }
+
+  // ── Success countdown → next puzzle ─────────────────────────
+  function startSuccessCountdown(elapsed) {
+    let count = 3;
+    const msgEl = document.getElementById('gameMessage');
+    msgEl.className = 'game-message success';
+    msgEl.textContent = `🎉 Brilliant! Solved in ${formatTime(elapsed)}! Next puzzle in ${count}…`;
+
+    const cdInterval = setInterval(() => {
+      count--;
+      if (count <= 0) {
+        clearInterval(cdInterval);
+        hideMessage();
+        loadNextPuzzle();
+      } else {
+        msgEl.textContent = `🎉 Brilliant! Solved in ${formatTime(elapsed)}! Next puzzle in ${count}…`;
+      }
+    }, 1000);
+  }
+
+  function resetPuzzle() {
+    trackClick('sudoku_reset_puzzle');
+    loadPuzzle(currentDifficulty, currentPuzzleNum);
+  }
+
+  function formatTime(s) {
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  }
+
+  // ── Messages ─────────────────────────────────────────────────
+  function showMessage(type, text) {
+    const el = document.getElementById('gameMessage');
+    el.className = `game-message ${type}`;
+    el.textContent = text;
+  }
+
+  function hideMessage() {
+    const el = document.getElementById('gameMessage');
+    el.className = 'game-message';
+    el.textContent = '';
+  }
+
+  // ── Save attempt ─────────────────────────────────────────────
+  async function saveAttempt(completedCorrectly, timeTakenSeconds) {
+    const { id: userId } = getCurrentUser();
+    if (!userId) return;
+    try {
+      await fetch('/api/save-sudoku-attempt', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + (localStorage.getItem('mtg_session_token') || '')
+        },
+        body: JSON.stringify({
+          user_id:             Number(userId),
+          difficulty:          currentDifficulty,
+          puzzle_number:       currentPuzzleNum,
+          attempts_count:      attemptsCount,
+          time_taken_seconds:  timeTakenSeconds,
+          completed_correctly: completedCorrectly
+        })
+      });
+    } catch (err) {
+      console.warn('Could not save attempt:', err);
+    }
+  }
+
+  // ── Keyboard support (desktop) ───────────────────────────────
+  document.addEventListener('keydown', function(e) {
+    if (document.getElementById('screen-game').style.display === 'none') return;
+    if (!selectedCell || puzzleSolved) return;
+
+    const { row, col } = selectedCell;
+    const nav = { ArrowUp: [-1,0], ArrowDown: [1,0], ArrowLeft: [0,-1], ArrowRight: [0,1] };
+    if (nav[e.key]) {
+      e.preventDefault();
+      const [dr, dc] = nav[e.key];
+      let nr = row + dr, nc = col + dc;
+      while (nr >= 0 && nr < GRID_SIZE && nc >= 0 && nc < GRID_SIZE && givenGrid[nr][nc]) {
+        nr += dr; nc += dc;
+      }
+      if (nr >= 0 && nr < GRID_SIZE && nc >= 0 && nc < GRID_SIZE) selectCell(nr, nc);
+      return;
+    }
+    if (e.key === 'Backspace' || e.key === 'Delete') {
+      playerGrid[row][col] = 0;
+      const el = getCellEl(row, col);
+      if (el) { el.textContent = ''; el.classList.remove('error-cell','correct-cell','hint-cell'); }
+      return;
+    }
+    const n = parseInt(e.key, 10);
+    if (n >= 1 && n <= 6) tapNumber(n);
+  });
+
+  // Keyboard activation for difficulty cards
+  document.querySelectorAll('.diff-card').forEach(card => {
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') card.click();
+    });
+  });
+
+  // ── Init ─────────────────────────────────────────────────────
+  document.addEventListener('DOMContentLoaded', () => {
+    showScreen('difficulty');
+  });
+</script>
+<script src="js/auth.js"></script>
+</body>
+</html>

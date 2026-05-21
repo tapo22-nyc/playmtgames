@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@neondatabase/serverless": "latest",
+    "resend": "^6.12.3"
+  }
+}
+
+

@@ -1,0 +1,10 @@
+node_modules/
+.vercel/
+backups/
+backups_0520/
+backups_0521/
+bckups/
+0519_Backup/
+*.log
+.env
+.env.local

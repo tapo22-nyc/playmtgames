@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NGH76BBT');</script>
+<!-- End Google Tag Manager -->
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IPL 2026 - Closest Call | MTGames</title>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    background: #f8fafc;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #111827;
+    padding: 28px 20px 64px;
+  }
+
+  .page-wrap { max-width: 960px; margin: 0 auto; }
+
+  /* ── Page Header ── */
+  .page-header {
+    display: flex; align-items: center;
+    justify-content: space-between; margin-bottom: 40px;
+  }
+  .logo-wrap { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-img  { height: 40px; width: auto; object-fit: contain; }
+  .logo-text {
+    font-size: 1.15rem; font-weight: 800; letter-spacing: 0.5px;
+    background: linear-gradient(90deg, #f72585, #7209b7, #4cc9f0);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; line-height: 1;
+  }
+
+  /* ── Hamburger ── */
+  .hamburger-wrapper { position: relative; flex-shrink: 0; }
+  .hamburger-menu-btn {
+    display: flex; flex-direction: column; justify-content: center; gap: 5px;
+    width: 38px; height: 38px; background: #ffffff;
+    border: 1px solid #e5e7eb; border-radius: 8px; cursor: pointer; padding: 8px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .hamburger-menu-btn:hover { background: #f3f4f6; border-color: #d1d5db; }
+  .hamburger-menu-btn span { display: block; width: 100%; height: 2px; background: #374151; border-radius: 2px; }
+  .hamburger-dropdown {
+    display: none; position: absolute; top: calc(100% + 8px); right: 0;
+    min-width: 210px; background: #ffffff; border: 1px solid #e5e7eb;
+    border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); z-index: 200; overflow: hidden;
+  }
+  .hamburger-dropdown.open { display: block; }
+  .hamburger-dropdown a {
+    display: flex; align-items: center; gap: 10px; padding: 12px 16px;
+    text-decoration: none; font-size: 0.88rem; font-weight: 600; color: #374151;
+    border-bottom: 1px solid #f3f4f6; transition: background 0.12s, color 0.12s;
+  }
+  .hamburger-dropdown a:last-child { border-bottom: none; }
+  .hamburger-dropdown a:hover { background: #f8fafc; color: #2563eb; }
+  .hamburger-dropdown a.active-page { color: #2563eb; background: #eff6ff; font-weight: 700; }
+
+  /* ── Hero ── */
+  .hero-section { text-align: center; margin-bottom: 36px; }
+  .hero-title {
+    font-size: clamp(2rem, 6vw, 3.2rem); font-weight: 800; letter-spacing: 1.5px;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; line-height: 1.15;
+  }
+  .hero-subtitle {
+    font-size: 1rem; color: #6b7280; line-height: 1.75;
+    max-width: 540px; margin: 0 auto 20px;
+  }
+
+  /* ── Info bar ── */
+  .info-bar {
+    display: flex; gap: 8px; justify-content: center;
+    flex-wrap: wrap; margin-bottom: 36px;
+  }
+  .info-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 16px; border-radius: 999px;
+    font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    text-decoration: none; border: 1.5px solid;
+    letter-spacing: 0.2px;
+  }
+  .info-btn-play  { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+  .info-btn-play:hover  { background: #dbeafe; }
+  .info-btn-score { background: #f0fdf4; border-color: #bbf7d0; color: #15803d; }
+  .info-btn-score:hover { background: #dcfce7; }
+
+  /* ── How to Play modal ── */
+  .info-modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.45); z-index: 2500;
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  .info-modal-overlay.show { display: flex; }
+  .info-modal-box {
+    width: 100%; max-width: 440px;
+    background: #ffffff; border: 1px solid #e5e7eb;
+    border-radius: 20px; box-shadow: 0 16px 48px rgba(0,0,0,0.12);
+    overflow: hidden;
+  }
+  .info-modal-header {
+    background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+    padding: 16px 20px; display: flex; align-items: center;
+    justify-content: space-between; flex-shrink: 0;
+  }
+  .info-modal-header-title { font-size: 1rem; font-weight: 800; color: #fff; }
+  .info-modal-close-btn {
+    background: rgba(255,255,255,0.2); border: 1.5px solid rgba(255,255,255,0.35);
+    color: #fff; width: 34px; height: 34px; border-radius: 50%; font-size: 16px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    line-height: 1; transition: background 0.15s; flex-shrink: 0; font-weight: 700;
+  }
+  .info-modal-close-btn:hover { background: rgba(255,255,255,0.32); }
+  .info-modal-body { padding: 20px; }
+  .how-to-list {
+    list-style: none; display: flex; flex-direction: column; gap: 12px;
+  }
+  .how-to-list li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 0.9rem; color: #374151; line-height: 1.5;
+  }
+  .how-to-list li .htl-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── Scoring modal ── */
+  .scoring-modal-box {
+    max-height: 88dvh; display: flex; flex-direction: column; overflow: hidden;
+  }
+  .scoring-modal-body {
+    overflow-y: auto; flex: 1; padding: 16px; -webkit-overflow-scrolling: touch;
+  }
+  .scoring-modal-body::-webkit-scrollbar { width: 4px; }
+  .scoring-modal-body::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
+  .scoring-section {
+    background: #f9fafb; border: 1px solid #e5e7eb;
+    border-radius: 14px; padding: 14px 16px; margin-bottom: 10px;
+  }
+  .scoring-section:last-child { margin-bottom: 0; }
+  .scoring-section-title {
+    font-size: 0.88rem; font-weight: 800; color: #111827;
+    padding-bottom: 10px; margin-bottom: 6px; border-bottom: 1px solid #e5e7eb;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .scoring-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 5px 0; border-bottom: 1px solid #f3f4f6; font-size: 0.82rem;
+  }
+  .scoring-row:last-child { border-bottom: none; }
+  .s-label { color: #374151; }
+  .s-pts   { font-weight: 700; color: #374151; }
+  .scoring-row.s-exact .s-label { color: #059669; font-weight: 800; }
+  .scoring-row.s-exact .s-pts   { color: #059669; font-weight: 800; }
+  .scoring-row.s-zero  .s-label { color: #9ca3af; }
+  .scoring-row.s-zero  .s-pts   { color: #9ca3af; font-weight: 600; }
+
+  /* ── Section headers ── */
+  .content-section { margin-bottom: 52px; }
+  .section-header  { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+  .section-label   { font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; color: #2563eb; white-space: nowrap; }
+  .section-line    { flex: 1; min-width: 60px; height: 1px; background: linear-gradient(90deg, #d1d5db, transparent); }
+
+  /* ── Match cards ── */
+  .match-grid { display: flex; flex-direction: column; gap: 10px; }
+  .match-card {
+    background: #ffffff; border: 1px solid #e5e7eb; border-radius: 16px;
+    padding: 14px 16px; transition: transform 0.18s, border-color 0.18s;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .match-card:hover { transform: translateY(-2px); border-color: #93c5fd; }
+  .match-card-info { flex: 1; min-width: 0; }
+  .match-teams { font-size: 1rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #111827; }
+  .card-timer-val {
+    display: inline-block; font-size: 0.72rem; font-weight: 800;
+    color: #dc2626; margin-top: 4px; letter-spacing: 0.3px;
+  }
+  .match-card-btn {
+    padding: 8px 16px; border: none; border-radius: 10px;
+    font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    transition: transform 0.12s, background 0.15s;
+    letter-spacing: 0.3px; white-space: nowrap; flex-shrink: 0;
+  }
+  .match-card-btn:active { transform: scale(0.97); }
+  .btn-open   { background: #2563eb; color: #fff; box-shadow: 0 2px 8px rgba(37,99,235,0.25); }
+  .btn-open:hover { background: #1d4ed8; }
+  .btn-locked { background: #fef3c7; color: #d97706; border: 1.5px solid #fde68a; }
+  .btn-locked:hover { background: #fde68a; }
+  .btn-closed { background: #f0fdf4; color: #15803d; border: 1.5px solid #bbf7d0; }
+  .btn-closed:hover { background: #dcfce7; }
+  .match-empty {
+    padding: 36px 20px; text-align: center;
+    color: #9ca3af; font-size: 0.9rem;
+    background: #ffffff; border: 1px solid #e5e7eb; border-radius: 16px;
+  }
+
+  /* ── USERNAME MODAL ── */
+  .user-modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5); z-index: 3000;
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  .user-modal-overlay.show { display: flex; }
+  .user-modal-card {
+    width: 100%; max-width: 460px; background: #ffffff;
+    border: 1px solid #e5e7eb; border-radius: 24px;
+    box-shadow: 0 24px 70px rgba(0,0,0,0.15); padding: 32px; text-align: center;
+  }
+  .user-modal-title { font-size: 1.7rem; font-weight: 800; margin-bottom: 8px; color: #111827; }
+  .user-modal-copy  { color: #374151; font-size: 0.94rem; line-height: 1.6; margin-bottom: 18px; }
+  .username-input {
+    width: 100%; background: #ffffff; border: 1px solid #d1d5db;
+    border-radius: 14px; padding: 14px 16px; color: #111827;
+    font-size: 1rem; font-family: inherit; outline: none; margin-bottom: 10px;
+  }
+  .username-input::placeholder { color: #9ca3af; }
+  .username-input:focus { border-color: #2563eb; }
+  .user-modal-error { min-height: 20px; color: #dc2626; font-size: 0.85rem; margin-bottom: 12px; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 28px; border: none; border-radius: 50px;
+    font-size: 0.92rem; font-weight: 700; letter-spacing: 0.4px;
+    cursor: pointer; background: #2563eb; color: #fff;
+    box-shadow: 0 2px 8px rgba(37,99,235,0.25);
+    transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+    text-decoration: none;
+  }
+  .btn-primary:hover { background: #1d4ed8; transform: translateY(-2px); }
+  .btn-primary:active { transform: translateY(0); }
+
+  /* ── PREDICTION MODAL ── */
+  .pred-modal {
+    display: none; position: fixed; inset: 0; z-index: 1000;
+    background: rgba(0,0,0,0.5); align-items: center; justify-content: center;
+  }
+  .pred-modal.show { display: flex; }
+  .pred-modal-wrapper {
+    position: relative; width: 100%;
+    max-width: 480px; height: 100%; max-height: 100dvh;
+    background: #ffffff; display: flex; flex-direction: column; overflow: hidden;
+  }
+  @media (min-width: 520px) {
+    .pred-modal-wrapper { max-height: 95dvh; border-radius: 20px; box-shadow: 0 16px 48px rgba(0,0,0,0.12); }
+  }
+
+  /* Modal header */
+  .pred-modal-header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+    padding: 14px 16px; flex-shrink: 0;
+  }
+  .pred-modal-header.locked-header { background: linear-gradient(135deg, #92400e, #d97706); }
+  .pred-modal-header.closed-header  { background: linear-gradient(135deg, #374151, #6b7280); }
+  .pred-modal-header-top {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .pred-modal-back-btn {
+    background: rgba(255,255,255,0.15); border: none; color: white;
+    width: 34px; height: 34px; border-radius: 50%; font-size: 16px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .pred-modal-back-btn:hover { background: rgba(255,255,255,0.25); }
+  .pred-modal-title-wrap  { text-align: center; flex: 1; margin: 0 8px; }
+  .pred-modal-title-wrap h3 { margin: 0; font-size: 16px; font-weight: 700; color: white; }
+  .pred-modal-subtitle    { font-size: 12px; color: rgba(255,255,255,0.75); margin-top: 2px; }
+  .pred-modal-close-btn {
+    background: rgba(255,255,255,0.15); border: none; color: white;
+    width: 34px; height: 34px; border-radius: 50%; font-size: 18px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1;
+  }
+  .pred-modal-close-btn:hover { background: rgba(255,255,255,0.25); }
+
+  /* Total points banner */
+  .pred-total-banner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 16px; background: #f0fdf4; border-bottom: 1px solid #bbf7d0;
+    flex-shrink: 0;
+  }
+  .pred-total-banner-label { font-size: 0.78rem; font-weight: 700; color: #15803d; }
+  .pred-total-banner-val   { font-size: 1rem; font-weight: 900; color: #059669; }
+
+  /* Category selector */
+  .match-cat-selector { display: flex; flex-direction: column; gap: 12px; padding: 16px 4px; }
+  .match-cat-card {
+    display: flex; align-items: center; justify-content: space-between;
+    background: #f9fafb; border: 1.5px solid #e5e7eb; border-radius: 16px;
+    padding: 18px 20px; cursor: pointer; transition: background 0.15s, border-color 0.15s;
+  }
+  .match-cat-pregame { border-color: #93c5fd; background: #f0f9ff; }
+  .match-cat-pregame:hover { background: #dbeafe; border-color: #60a5fa; }
+  .match-cat-bonus { border-color: #fde68a; background: #fffbeb; }
+  .match-cat-bonus:hover { background: #fef3c7; border-color: #fbbf24; }
+  .cat-disabled { opacity: 0.55; cursor: not-allowed; }
+  .cat-disabled:hover { background: #fffbeb !important; border-color: #fde68a !important; }
+  .cat-card-left { flex: 1; }
+  .cat-card-title { font-size: 1rem; font-weight: 800; color: #111827; margin-bottom: 4px; }
+  .cat-card-sub   { font-size: 0.82rem; color: #6b7280; }
+  .cat-card-arrow { font-size: 1.5rem; color: #9ca3af; font-weight: 700; margin-left: 12px; flex-shrink: 0; }
+
+  /* Modal body */
+  .pred-modal-body {
+    flex: 1; overflow-y: auto;
+    padding: 16px 14px 8px; scroll-behavior: smooth;
+  }
+  .pred-modal-body::-webkit-scrollbar { width: 4px; }
+  .pred-modal-body::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
+
+  /* During-game empty state */
+  .during-game-notice {
+    margin: 24px 0; padding: 20px 18px;
+    background: #fffbeb; border: 1px solid #fde68a;
+    border-radius: 14px; text-align: center;
+  }
+  .during-game-notice .dgn-icon  { font-size: 1.8rem; margin-bottom: 8px; }
+  .during-game-notice .dgn-title { font-size: 0.95rem; font-weight: 700; color: #92400e; margin-bottom: 4px; }
+  .during-game-notice .dgn-sub   { font-size: 0.82rem; color: #b45309; line-height: 1.5; }
+
+  /* Question cards */
+  .question-card {
+    background: #f9fafb; border: 1.5px solid #e5e7eb;
+    border-radius: 14px; padding: 14px 16px; margin-bottom: 10px;
+    transition: border-color 0.2s;
+  }
+  .question-card.is-open   { border-color: #93c5fd; background: #f0f9ff; }
+  .question-card.is-scored { border-color: #bbf7d0; background: #f0fdf4; }
+  .question-card.is-locked { opacity: 0.7; }
+  .question-text {
+    font-size: 0.92rem; font-weight: 700; color: #111827;
+    margin-bottom: 10px; line-height: 1.4;
+  }
+
+  /* Input row */
+  .question-input-row { display: flex; align-items: center; gap: 10px; }
+  .pred-number-input {
+    width: 130px; padding: 10px 12px;
+    border: 1.5px solid #d1d5db; border-radius: 10px;
+    font-size: 1rem; font-weight: 700; color: #111827;
+    background: #ffffff; outline: none; transition: border-color 0.2s;
+    -moz-appearance: textfield;
+  }
+  .pred-number-input::-webkit-inner-spin-button,
+  .pred-number-input::-webkit-outer-spin-button { -webkit-appearance: none; }
+  .pred-number-input:focus { border-color: #2563eb; }
+  .pred-number-input:disabled { background: #f9fafb; color: #9ca3af; cursor: not-allowed; }
+  .existing-pred-badge {
+    font-size: 0.78rem; font-weight: 600; color: #2563eb;
+    background: #dbeafe; border-radius: 8px; padding: 4px 10px;
+  }
+
+  /* Lock reason */
+  .lock-reason-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 0.72rem; font-weight: 700; color: #6b7280;
+    background: #f3f4f6; border: 1px solid #e5e7eb;
+    border-radius: 8px; padding: 5px 10px; margin-top: 8px;
+  }
+
+  /* Scored result */
+  .scored-result-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 8px; }
+  .scored-stat {
+    background: #ffffff; border: 1px solid #e5e7eb;
+    border-radius: 10px; padding: 8px 10px; text-align: center;
+  }
+  .scored-stat-val   { font-size: 1.1rem; font-weight: 800; color: #111827; }
+  .scored-stat-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; color: #9ca3af; margin-top: 3px; }
+  .scored-stat.exact-call .scored-stat-val { color: #059669; }
+  .scored-pts-val { font-size: 1.1rem; font-weight: 800; color: #2563eb; }
+
+  /* Modal footer */
+  .pred-modal-footer {
+    padding: 12px 14px; border-top: 1px solid #e5e7eb;
+    flex-shrink: 0; background: #ffffff;
+  }
+  .pred-submit-btn {
+    display: block; width: 100%; padding: 14px; border: none; border-radius: 12px;
+    background: #2563eb; color: #fff; font-size: 0.95rem; font-weight: 800;
+    cursor: pointer; transition: background 0.2s; letter-spacing: 0.3px;
+  }
+  .pred-submit-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .pred-submit-btn:not(:disabled):hover { background: #1d4ed8; }
+  .pred-submit-status {
+    min-height: 18px; text-align: center;
+    font-size: 0.82rem; font-weight: 600; margin-top: 8px;
+  }
+  .pred-submit-status.error { color: #dc2626; }
+  .pred-loading { text-align: center; padding: 48px 16px; color: #6b7280; font-size: 0.9rem; }
+
+  /* ── SUCCESS TOAST OVERLAY ── */
+  .success-toast {
+    display: none; position: absolute; inset: 0; z-index: 10;
+    background: rgba(255,255,255,0.97);
+    align-items: center; justify-content: center;
+    flex-direction: column; gap: 12px;
+    border-radius: inherit; padding: 24px;
+    text-align: center;
+  }
+  .success-toast.show { display: flex; }
+  .success-toast-close {
+    position: absolute; top: 16px; right: 16px;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: #f3f4f6; border: 1.5px solid #e5e7eb;
+    color: #374151; font-size: 18px; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s; line-height: 1;
+  }
+  .success-toast-close:hover { background: #e5e7eb; }
+  .success-toast-icon {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: #dcfce7; display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; animation: popIn 0.3s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  .success-toast-title {
+    font-size: 1.15rem; font-weight: 800; color: #15803d;
+    animation: fadeUp 0.3s 0.1s ease both;
+  }
+  .success-toast-sub {
+    font-size: 0.84rem; color: #6b7280; line-height: 1.5; max-width: 280px;
+    animation: fadeUp 0.3s 0.2s ease both;
+  }
+  @keyframes popIn  { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @keyframes fadeUp { from { transform: translateY(6px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+  /* ── Leaderboard section ── */
+  .lb-tabs {
+    display: inline-flex; gap: 6px; padding: 4px;
+    border-radius: 999px; background: #f3f4f6; border: 1px solid #e5e7eb; flex-shrink: 0;
+  }
+  .lb-tab-btn {
+    border: none; border-radius: 999px; padding: 6px 14px;
+    background: transparent; color: #6b7280;
+    font-size: 0.72rem; font-weight: 800; letter-spacing: 0.4px;
+    cursor: pointer; transition: background 0.15s, color 0.15s; white-space: nowrap;
+  }
+  .lb-tab-btn.active { background: #2563eb; color: #fff; }
+  .lb-refresh-btn {
+    font-size: 0.78rem; color: #2563eb; background: #dbeafe;
+    border: 1px solid #bfdbfe; border-radius: 8px; padding: 5px 12px;
+    cursor: pointer; font-weight: 600; transition: background 0.15s;
+  }
+  .lb-refresh-btn:hover { background: #bfdbfe; }
+  .lb-match-strip {
+    display: none; gap: 8px; overflow-x: auto;
+    padding: 0 4px 14px; scrollbar-width: none;
+  }
+  .lb-match-strip.show { display: flex; }
+  .lb-match-strip::-webkit-scrollbar { display: none; }
+  .lb-match-chip {
+    flex: 0 0 auto; border: 1px solid #bfdbfe; background: #eff6ff;
+    color: #374151; border-radius: 999px; padding: 8px 13px;
+    font-size: 0.76rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+  }
+  .lb-match-chip:hover { background: #dbeafe; color: #1d4ed8; }
+  .lb-match-chip.active { background: #dbeafe; border-color: #93c5fd; color: #2563eb; }
+  .lb-panel { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 22px; overflow: hidden; }
+  .lb-head-row {
+    display: grid; grid-template-columns: 42px 1fr 80px 80px 80px 90px;
+    gap: 8px; align-items: center; padding: 10px 18px;
+    background: #f8fafc; border-bottom: 1px solid #e5e7eb;
+  }
+  .lb-head-cell {
+    font-size: 0.62rem; font-weight: 900; text-transform: uppercase;
+    letter-spacing: 1.5px; color: #6b7280;
+  }
+  .lb-head-cell.right { text-align: right; }
+  .lb-data-row {
+    display: grid; grid-template-columns: 42px 1fr 80px 80px 80px 90px;
+    gap: 8px; align-items: center; padding: 13px 18px;
+    border-bottom: 1px solid #f3f4f6; transition: background 0.12s;
+  }
+  .lb-data-row:last-child { border-bottom: none; }
+  .lb-data-row:hover { background: #f8fafc; }
+  .lb-row-clickable { cursor: pointer; }
+  .lb-row-clickable:hover { background: #eff6ff !important; }
+  .lb-rank {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: #f3f4f6; display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 0.82rem; color: #6b7280;
+  }
+  .lb-rank.gold   { background: #fef3c7; color: #d97706; }
+  .lb-rank.silver { background: #f3f4f6; color: #6b7280; }
+  .lb-rank.bronze { background: rgba(180,100,50,0.18); color: #cd7f32; }
+  .lb-player-name {
+    font-weight: 900; font-size: 0.92rem; color: #2563eb;
+    text-decoration: underline; text-decoration-color: rgba(37,99,235,0.35);
+    text-underline-offset: 3px; display: inline-block;
+  }
+  .lb-player-meta { font-size: 0.76rem; color: #6b7280; margin-top: 2px; }
+  .lb-cell { font-size: 0.88rem; color: #6b7280; text-align: right; font-weight: 600; }
+  .lb-cell.exact   { color: #059669; font-weight: 700; }
+  .lb-cell.closest { color: #2563eb; font-weight: 700; }
+  .lb-total { font-size: 1rem; font-weight: 900; color: #059669; text-align: right; white-space: nowrap; }
+  .lb-empty { padding: 44px 20px; text-align: center; color: #9ca3af; font-size: 0.9rem; }
+
+  /* ── Player prediction modal ── */
+  .player-modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5); z-index: 3500;
+    align-items: flex-end; justify-content: center;
+  }
+  .player-modal-overlay.show { display: flex; }
+  @media (min-width: 520px) {
+    .player-modal-overlay { align-items: center; }
+    .player-modal-box { border-radius: 20px !important; max-height: 80dvh !important; }
+  }
+  .player-modal-box {
+    width: 100%; max-width: 480px; max-height: 85dvh;
+    background: #ffffff; border-radius: 20px 20px 0 0;
+    display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 -8px 32px rgba(0,0,0,0.12);
+  }
+  .player-modal-header {
+    background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+    padding: 16px 20px; display: flex; align-items: center;
+    justify-content: space-between; flex-shrink: 0;
+  }
+  .player-modal-name { font-size: 1.05rem; font-weight: 800; color: #fff; }
+  .player-modal-sub  { font-size: 0.78rem; color: rgba(255,255,255,0.75); margin-top: 2px; }
+  .player-modal-body {
+    flex: 1; overflow-y: auto; padding: 16px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .player-modal-body::-webkit-scrollbar { width: 4px; }
+  .player-modal-body::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
+  .player-pred-match-title {
+    font-size: 0.72rem; font-weight: 900; text-transform: uppercase;
+    letter-spacing: 1.5px; color: #2563eb; margin: 16px 0 8px;
+  }
+  .player-pred-match-title:first-child { margin-top: 0; }
+  .player-pred-card {
+    background: #f9fafb; border: 1px solid #e5e7eb;
+    border-radius: 12px; padding: 12px 14px; margin-bottom: 8px;
+  }
+  .player-pred-question {
+    font-size: 0.85rem; font-weight: 700; color: #111827; margin-bottom: 8px; line-height: 1.4;
+  }
+  .player-pred-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+  .player-pred-stat { text-align: center; }
+  .player-pred-stat-val   { font-size: 1rem; font-weight: 800; color: #111827; }
+  .player-pred-stat-label { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 1px; color: #9ca3af; margin-top: 2px; }
+  .player-pred-stat.pts   .player-pred-stat-val { color: #2563eb; }
+  .player-pred-stat.exact .player-pred-stat-val { color: #059669; }
+
+  /* ── Responsive ── */
+  @media (max-width: 700px) {
+    .lb-head-row, .lb-data-row { grid-template-columns: 42px 1fr 70px 90px; }
+    .lb-head-cell:nth-child(3), .lb-head-cell:nth-child(5),
+    .lb-data-row > .lb-cell:nth-child(3), .lb-data-row > .lb-cell:nth-child(5) { display: none; }
+  }
+  @media (max-width: 500px) {
+    body { padding: 18px 14px 52px; }
+    .hero-title { letter-spacing: 0.5px; }
+    .info-bar { gap: 6px; }
+    .info-btn { padding: 7px 13px; font-size: 0.78rem; }
+    .lb-head-row, .lb-data-row { grid-template-columns: 42px 1fr 90px; }
+    .lb-head-cell:nth-child(3), .lb-head-cell:nth-child(4), .lb-head-cell:nth-child(5),
+    .lb-data-row > .lb-cell { display: none; }
+    .lb-total { display: block !important; }
+  }
+
+  /* ── Auth Modal ── */
+  .auth-modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:9999; align-items:center; justify-content:center; padding:20px; }
+  .auth-modal-overlay.open { display:flex; }
+  .auth-modal-card { background:#fff; border-radius:18px; padding:32px 28px; max-width:400px; width:100%; box-shadow:0 20px 60px rgba(0,0,0,0.2); }
+  .auth-modal-title { font-size:1.3rem; font-weight:800; color:#111827; margin-bottom:6px; line-height:1.3; }
+  .auth-modal-copy  { font-size:0.9rem; color:#6b7280; line-height:1.6; margin-bottom:18px; }
+  .auth-modal-input { width:100%; padding:12px 14px; border:1.5px solid #d1d5db; border-radius:10px; font-size:1rem; font-family:inherit; margin-bottom:10px; outline:none; transition:border-color 0.2s; box-sizing:border-box; }
+  .auth-modal-input:focus { border-color:#2563eb; }
+  .auth-modal-error { min-height:18px; color:#dc2626; font-size:0.85rem; margin-bottom:10px; line-height:1.4; }
+  .auth-modal-btn { width:100%; padding:13px; background:linear-gradient(135deg,#2563eb,#4f46e5); color:#fff; border:none; border-radius:10px; font-size:1rem; font-family:inherit; font-weight:700; cursor:pointer; transition:opacity 0.2s; }
+  .auth-modal-btn:hover { opacity:0.92; }
+  .auth-modal-btn:disabled { opacity:0.5; cursor:not-allowed; }
+  .auth-modal-back-link { display:inline-block; margin-top:12px; font-size:0.85rem; color:#2563eb; cursor:pointer; text-decoration:underline; }
+  /* Nav auth items */
+  .nav-auth-status { display:block; padding:10px 16px; font-size:0.82rem; font-weight:700; color:#2563eb; background:#eff6ff; border-bottom:1px solid #e5e7eb; }
+  #navSignIn, #navLogout { display:block; width:100%; padding:12px 16px; text-align:left; background:none; border:none; border-bottom:1px solid #f3f4f6; font-size:0.9rem; font-weight:600; font-family:inherit; color:#374151; cursor:pointer; text-decoration:none; transition:background 0.15s; }
+  #navSignIn:hover, #navLogout:hover { background:#f3f4f6; color:#2563eb; }
+  .nav-auth-divider { border:none; border-top:1px solid #e5e7eb; margin:0; }
+</style>
+</head>
+<body>
+
+<!-- MT Games Auth Modal -->
+<div class="auth-modal-overlay" id="authModal">
+  <div class="auth-modal-card">
+    <div id="authStep1">
+      <div class="auth-modal-title">Secure your MT Games account</div>
+      <p class="auth-modal-copy">Add your email for verification</p>
+      <input class="auth-modal-input" id="authUsername" type="text" placeholder="Username" maxlength="24" autocomplete="username" autocapitalize="none" spellcheck="false" />
+      <input class="auth-modal-input" id="authEmail" type="email" placeholder="Email address" maxlength="120" autocomplete="email" />
+      <div class="auth-modal-error" id="authStep1Error"></div>
+      <button class="auth-modal-btn" id="authSendBtn" onclick="authSendCode()">Send Code</button>
+    </div>
+    <div id="authStep2" style="display:none;">
+      <div class="auth-modal-title">Enter verification code</div>
+      <p class="auth-modal-copy">We sent a 6-digit code to your email.</p>
+      <input class="auth-modal-input" id="authOtp" type="text" placeholder="6-digit code" maxlength="6" inputmode="numeric" autocomplete="one-time-code" />
+      <div class="auth-modal-error" id="authStep2Error"></div>
+      <button class="auth-modal-btn" id="authVerifyBtn" onclick="authVerifyCode()">Verify &amp; Continue</button>
+      <span class="auth-modal-back-link" onclick="authBackToStep1()">Change email</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── How to Play modal ── -->
+<div class="info-modal-overlay" id="howToPlayModal">
+  <div class="info-modal-box">
+    <div class="info-modal-header">
+      <span class="info-modal-header-title">💡 How to Play</span>
+      <button class="info-modal-close-btn" onclick="closeInfoModal('howToPlayModal')">✕</button>
+    </div>
+    <div class="info-modal-body">
+      <ul class="how-to-list">
+        <li><span class="htl-icon">🏏</span><span>Predict team scores, player runs, and wickets for upcoming IPL matches</span></li>
+        <li><span class="htl-icon">🎯</span><span>The closer your prediction is to the actual result, the more points you win</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ── Scoring modal ── -->
+<div class="info-modal-overlay" id="scoringModal">
+  <div class="info-modal-box scoring-modal-box">
+    <div class="info-modal-header">
+      <span class="info-modal-header-title">📊 Scoring Guide</span>
+      <button class="info-modal-close-btn" onclick="closeInfoModal('scoringModal')">✕</button>
+    </div>
+    <div class="scoring-modal-body">
+      <div class="scoring-section">
+        <div class="scoring-section-title">🏏 Team Score</div>
+        <div class="scoring-row s-exact"><span class="s-label">Exact</span><span class="s-pts">100 pts</span></div>
+        <div class="scoring-row"><span class="s-label">Within ±5 runs</span><span class="s-pts">90 pts</span></div>
+        <div class="scoring-row"><span class="s-label">Within ±10 runs</span><span class="s-pts">80 pts</span></div>
+        <div class="scoring-row"><span class="s-label">Within ±20 runs</span><span class="s-pts">60 pts</span></div>
+        <div class="scoring-row"><span class="s-label">Within ±30 runs</span><span class="s-pts">40 pts</span></div>
+        <div class="scoring-row"><span class="s-label">Within ±40 runs</span><span class="s-pts">20 pts</span></div>
+        <div class="scoring-row s-zero"><span class="s-label">±41 runs away</span><span class="s-pts">0 pts</span></div>
+      </div>
+      <div class="scoring-section">
+        <div class="scoring-section-title">🧢 Batter Runs</div>
+        <div class="scoring-row s-exact"><span class="s-label">Exact</span><span class="s-pts">150 pts</span></div>
+        <div class="scoring-row"><span class="s-label">Within ±5 runs</span><span class="s-pts">130 pts</span></div>
+        <div class="scoring-row"><span class="s-label">Within ±10 runs</span><span class="s-pts">110 pts</span></div>
+        <div class="scoring-row"><span class="s-label">Within ±15 runs</span><span class="s-pts">90 pts</span></div>
+        <div class="scoring-row"><span class="s-label">Within ±20 runs</span><span class="s-pts">70 pts</span></div>
+        <div class="scoring-row"><span class="s-label">Within ±30 runs</span><span class="s-pts">40 pts</span></div>
+        <div class="scoring-row"><span class="s-label">Within ±40 runs</span><span class="s-pts">20 pts</span></div>
+        <div class="scoring-row s-zero"><span class="s-label">±41 runs away</span><span class="s-pts">0 pts</span></div>
+      </div>
+      <div class="scoring-section">
+        <div class="scoring-section-title">💥 Batter Sixes</div>
+        <div class="scoring-row s-exact"><span class="s-label">Exact</span><span class="s-pts">100 pts</span></div>
+        <div class="scoring-row"><span class="s-label">Within ±1 sixes</span><span class="s-pts">75 pts</span></div>
+        <div class="scoring-row"><span class="s-label">Within ±2 sixes</span><span class="s-pts">45 pts</span></div>
+        <div class="scoring-row"><span class="s-label">Within ±3 sixes</span><span class="s-pts">20 pts</span></div>
+        <div class="scoring-row s-zero"><span class="s-label">±4 sixes away</span><span class="s-pts">0 pts</span></div>
+      </div>
+      <div class="scoring-section">
+        <div class="scoring-section-title">🎳 Bowler Wickets</div>
+        <div class="scoring-row s-exact"><span class="s-label">Exact</span><span class="s-pts">50 pts</span></div>
+        <div class="scoring-row"><span class="s-label">Within ±1 wickets</span><span class="s-pts">20 pts</span></div>
+        <div class="scoring-row"><span class="s-label">Within ±2 wickets</span><span class="s-pts">10 pts</span></div>
+        <div class="scoring-row s-zero"><span class="s-label">±3 wickets away</span><span class="s-pts">0 pts</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Prediction modal ── -->
+<div class="pred-modal" id="predModal">
+  <div class="pred-modal-wrapper">
+
+    <!-- Success toast -->
+    <div class="success-toast" id="successToast">
+      <button class="success-toast-close" onclick="closeSuccessToastNow()" aria-label="Close">✕</button>
+      <div class="success-toast-icon">✓</div>
+      <div class="success-toast-title">All predictions saved!</div>
+      <div class="success-toast-sub">You can change your predictions anytime before the game starts.</div>
+    </div>
+
+    <div class="pred-modal-header" id="predModalHeader">
+      <div class="pred-modal-header-top">
+        <button class="pred-modal-back-btn" onclick="handlePredBackBtn()">←</button>
+        <div class="pred-modal-title-wrap">
+          <h3 id="predModalTitle">Make Predictions</h3>
+          <div class="pred-modal-subtitle" id="predModalSubtitle">Enter your predictions below</div>
+        </div>
+        <button class="pred-modal-close-btn" onclick="closePredModal()">✕</button>
+      </div>
+    </div>
+
+    <!-- Total points banner (shown for locked/closed when user has scored questions) -->
+    <div class="pred-total-banner" id="predTotalBanner" style="display:none;">
+      <span class="pred-total-banner-label" id="predTotalPtsLabel">Your Score</span>
+      <span class="pred-total-banner-val" id="predTotalPtsVal">—</span>
+    </div>
+
+    <div class="pred-modal-body" id="predModalBody">
+      <div class="pred-loading">Loading questions…</div>
+    </div>
+
+    <div class="pred-modal-footer" id="predModalFooter" style="display:none;">
+      <button class="pred-submit-btn" id="predSubmitBtn" disabled onclick="submitPredictions()">Save Predictions</button>
+      <div class="pred-submit-status" id="predSubmitStatus"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Player prediction modal ── -->
+<div class="player-modal-overlay" id="playerModal">
+  <div class="player-modal-box">
+    <div class="player-modal-header">
+      <div>
+        <div class="player-modal-name" id="playerModalName">Player</div>
+        <div class="player-modal-sub" id="playerModalSub">Predictions</div>
+      </div>
+      <button class="info-modal-close-btn" onclick="closePlayerModal()">✕</button>
+    </div>
+    <div class="player-modal-body" id="playerModalBody">
+      <div class="pred-loading">Loading…</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Page ── -->
+<div class="page-wrap">
+  <header class="page-header">
+    <a href="index.html" class="logo-wrap" onclick="trackClick('cc_logo_click')">
+      <img src="mtgames_logo.png" alt="MT Games logo" class="logo-img" />
+      <span class="logo-text">MT Games</span>
+    </a>
+    <div class="hamburger-wrapper">
+      <button class="hamburger-menu-btn" id="hamburgerMenuBtn" aria-label="Open navigation menu" onclick="toggleHamburgerMenu()">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="hamburger-dropdown" id="hamburgerDropdown">
+        <span class="nav-auth-status" id="navAuthStatus" style="display:none;"></span>
+        <a href="#" id="navSignIn" onclick="openAuthModal(); toggleHamburgerMenu();">🔑 Sign In</a>
+        <button id="navLogout" onclick="logoutUser()" style="display:none;">🚪 Logout</button>
+        <hr class="nav-auth-divider" />
+        <a href="fantasy.html"                  onclick="trackClick('nav_fantasy_home')">⚾ Fantasy Cricket</a>
+        <a href="create-team.html"              onclick="trackClick('nav_create_team')">🏏 Fantasy 11</a>
+        <a href="closest-call.html" class="active-page">🎯 Closest Call Cricket</a>
+        <a href="fantasy_leaderboard.html"      onclick="trackClick('nav_fantasy_lb')">🏆 Fantasy Leaderboard</a>
+        <a href="closest-call-leaderboard.html" onclick="trackClick('nav_cc_lb')">📊 Closest Call Leaderboard</a>
+        <a href="spelling-bee.html"             onclick="trackClick('nav_spelling_bee')">🐝 Spelling Bee</a>
+        <a href="sudoku.html"                   onclick="trackClick('nav_sudoku')">🧩 Sudoku</a>
+        <a href="index.html"                    onclick="trackClick('nav_main_home')">🏠 Main Home</a>
+        <a href="contact.html"                  onclick="trackClick('contact_us_menu_click')">✉️ Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero-section">
+    <h1 class="hero-title">IPL 2026 - Closest Call</h1>
+    <p class="hero-subtitle">Predict the runs and wickets for upcoming IPL matches. The closer your call, the higher you climb.</p>
+  </section>
+
+  <!-- Info bar -->
+  <div class="info-bar">
+    <button class="info-btn info-btn-play" onclick="openInfoModal('howToPlayModal'); trackClick('cc_how_to_play')">💡 How to Play</button>
+    <button class="info-btn info-btn-score" onclick="openInfoModal('scoringModal'); trackClick('cc_scoring')">📊 Scoring</button>
+  </div>
+
+  <!-- Matches -->
+  <section class="content-section" id="matchesSection">
+    <div class="section-header">
+      <span class="section-label">Upcoming Matches</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="match-grid" id="matchGrid">
+      <div class="match-empty">Loading matches…</div>
+    </div>
+  </section>
+
+  <!-- Leaderboard -->
+  <section class="content-section" id="lbSection">
+    <div class="section-header">
+      <span class="section-label">Leaderboard</span>
+      <div class="section-line"></div>
+      <div class="lb-tabs" role="tablist">
+        <button class="lb-tab-btn active" id="lbTabOverall"   onclick="lbSwitchTab('overall')">Overall</button>
+        <button class="lb-tab-btn"        id="lbTabMatchWise" onclick="lbSwitchTab('match')">Match Wise</button>
+      </div>
+      <button class="lb-refresh-btn" onclick="lbRefresh(); trackClick('cc_lb_refresh')">↺ Refresh</button>
+    </div>
+    <div class="lb-match-strip" id="lbMatchStrip"></div>
+    <div class="lb-panel">
+      <div class="lb-head-row">
+        <div class="lb-head-cell">#</div>
+        <div class="lb-head-cell">Player</div>
+        <div class="lb-head-cell right">Exact</div>
+        <div class="lb-head-cell right">Closest</div>
+        <div class="lb-head-cell right">Qs</div>
+        <div class="lb-head-cell right">Total Pts</div>
+      </div>
+      <div id="lbBody">
+        <div class="lb-empty">Loading leaderboard…</div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end page-wrap -->
+
+<script>
+  const USER_ID_KEY   = 'mtgames_user_id';
+  const USER_NAME_KEY = 'mtgames_user_name';
+
+  let allMatches         = [];
+  let currentMatchId     = null;
+  let currentMatchStatus = 'open';
+  let currentQuestions   = [];
+  let currentPreGameQs   = [];
+  let currentDuringGameQs = [];
+  let predViewMode       = 'categories'; // 'categories' | 'questions'
+  let predCurrentCategory = 'pre';
+  let pendingMatchId     = null;
+  let successToastTimeout = null;
+  let cardTimerIntervals = {};
+
+  // Leaderboard state
+  let lbActiveTab       = 'overall';
+  let lbSelectedMatchId = null;
+
+  const TEAM_COLOR = {
+    DC:'#004C8A', CSK:'#C8A400', SRH:'#E65100', PBKS:'#B71C1C',
+    MI:'#005DA0', RCB:'#9B1B30', KKR:'#4A148C', RR:'#AD1457',
+    GT:'#1A237E', LSG:'#0288D1'
+  };
+
+  /* ── utils ── */
+  function getCurrentUser() {
+    return { id: localStorage.getItem(USER_ID_KEY), name: localStorage.getItem(USER_NAME_KEY) };
+  }
+  function sanitizeUsername(n) {
+    return String(n||'').trim().toLowerCase().replace(/[^a-z0-9_]/g,'');
+  }
+  function escapeHTML(v) {
+    return String(v||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+  }
+  function teamColor(code) { return TEAM_COLOR[String(code||'').toUpperCase()]||'#334155'; }
+
+  /* ── Hamburger ── */
+  function toggleHamburgerMenu() { document.getElementById('hamburgerDropdown').classList.toggle('open'); }
+  document.addEventListener('click', function(e) {
+    const btn = document.getElementById('hamburgerMenuBtn');
+    const dd  = document.getElementById('hamburgerDropdown');
+    if (dd && btn && !btn.contains(e.target) && !dd.contains(e.target)) dd.classList.remove('open');
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      document.getElementById('hamburgerDropdown')?.classList.remove('open');
+      document.querySelectorAll('.info-modal-overlay.show').forEach(function(m) { m.classList.remove('show'); });
+      if (document.getElementById('playerModal').classList.contains('show')) {
+        closePlayerModal();
+      } else {
+        closePredModal();
+      }
+    }
+  });
+
+  /* ── Click tracking ── */
+  function trackClick(buttonName, metadata) {
+    metadata = metadata || {};
+    const u = getCurrentUser();
+    fetch('/api/track-click', {
+      method:'POST', headers:{'Content-Type':'application/json'}, keepalive:true,
+      body: JSON.stringify({
+        user_id: u.id ? Number(u.id) : null, user_name: u.name||null,
+        event_name:'button_click', button_name: buttonName,
+        page_name:'closest-call.html', page_url: window.location.pathname,
+        event_metadata: metadata,
+      }),
+    }).catch(function(){});
+  }
+
+  /* ── Info modals ── */
+  function openInfoModal(id) { document.getElementById(id).classList.add('show'); }
+  function closeInfoModal(id) { document.getElementById(id).classList.remove('show'); }
+  document.querySelectorAll('.info-modal-overlay').forEach(function(overlay) {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) overlay.classList.remove('show');
+    });
+  });
+
+  /* ── Username modal — replaced by OTP auth modal (js/auth.js) ── */
+  function showUsernameModal() { openAuthModal(); }
+  function hideUsernameModal() { closeAuthModal(); }
+
+  /* ── Card timers ── */
+  function clearCardTimers() {
+    Object.values(cardTimerIntervals).forEach(clearInterval);
+    cardTimerIntervals = {};
+  }
+
+  function startCardTimers() {
+    clearCardTimers();
+    allMatches.forEach(function(m) {
+      if (m.status !== 'open' || !m.match_date) return;
+      const deadline = new Date(m.match_date).getTime();
+      const el = document.getElementById('card-timer-' + m.id);
+      if (!el) return;
+
+      function tick() {
+        const diff = deadline - Date.now();
+        if (diff <= 0) {
+          el.textContent = 'Starting now';
+          clearInterval(cardTimerIntervals[m.id]);
+          delete cardTimerIntervals[m.id];
+          return;
+        }
+        const days = Math.floor(diff / 86400000);
+        const hrs  = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        if (days > 0) {
+          el.textContent = days + 'd ' + hrs + 'h';
+        } else if (hrs > 0) {
+          el.textContent = hrs + 'h ' + String(mins).padStart(2,'0') + 'm';
+        } else {
+          el.textContent = String(mins).padStart(2,'0') + ':' + String(secs).padStart(2,'0');
+        }
+      }
+      tick();
+      cardTimerIntervals[m.id] = setInterval(tick, 1000);
+    });
+  }
+
+  /* ── Load matches ── */
+  async function loadMatches() {
+    try {
+      const res  = await fetch('/api/get-closest-call-matches');
+      const data = await res.json();
+      allMatches = data.matches || [];
+      renderMatches();
+      lbInit();
+    } catch {
+      document.getElementById('matchGrid').innerHTML =
+        '<div class="match-empty">Could not load matches. Please refresh.</div>';
+      lbRefresh();
+    }
+  }
+
+  function renderMatches() {
+    clearCardTimers();
+    const grid = document.getElementById('matchGrid');
+    if (!allMatches.length) {
+      grid.innerHTML = '<div class="match-empty">No prediction contests available right now. Check back soon!</div>';
+      return;
+    }
+    grid.innerHTML = allMatches.map(function(m) {
+      const s = m.status;
+      let btnClass, btnLabel;
+      if (s === 'open')        { btnClass = 'btn-open';   btnLabel = 'Make Predictions'; }
+      else if (s === 'locked') { btnClass = 'btn-locked'; btnLabel = 'View Live Score'; }
+      else                     { btnClass = 'btn-closed'; btnLabel = 'View Final Score'; }
+      const timerHtml = (s === 'open' && m.match_date)
+        ? '<div><span class="card-timer-val" id="card-timer-' + m.id + '"></span></div>'
+        : '';
+      return '<div class="match-card">' +
+        '<div class="match-card-info">' +
+          '<div class="match-teams">' + escapeHTML(m.match_title || m.team_1 + ' vs ' + m.team_2) + '</div>' +
+          timerHtml +
+        '</div>' +
+        '<button class="match-card-btn ' + btnClass + '" onclick="onMatchCardClick(' + m.id + ')">' + btnLabel + '</button>' +
+      '</div>';
+    }).join('');
+    startCardTimers();
+  }
+
+  function onMatchCardClick(matchId) {
+    trackClick('cc_match_card_click', { cc_match_id: matchId });
+    const u = getCurrentUser();
+    if (!u.name) { pendingMatchId = matchId; showUsernameModal(); }
+    else openPredModal(matchId);
+  }
+
+  /* ── Prediction modal ── */
+  async function openPredModal(matchId) {
+    currentMatchId      = matchId;
+    predViewMode        = 'categories';
+    predCurrentCategory = 'pre';
+    const u = getCurrentUser();
+
+    document.getElementById('predModal').classList.add('show');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('predModalBody').innerHTML = '<div class="pred-loading">Loading questions…</div>';
+    document.getElementById('predModalFooter').style.display = 'none';
+    document.getElementById('predTotalBanner').style.display = 'none';
+    document.getElementById('successToast').classList.remove('show');
+
+    try {
+      const url = '/api/get-closest-call-questions?closest_call_match_id=' + matchId +
+        (u.name ? '&user_name=' + encodeURIComponent(u.name) : '');
+      const res  = await fetch(url);
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not load questions.');
+
+      currentMatchStatus  = data.match.status;
+      currentQuestions    = data.questions || [];
+
+      const hdr = document.getElementById('predModalHeader');
+      hdr.className = 'pred-modal-header' +
+        (currentMatchStatus === 'locked' ? ' locked-header' : '') +
+        (currentMatchStatus === 'closed' ? ' closed-header' : '');
+      document.getElementById('predModalTitle').textContent =
+        data.match.match_title || (data.match.team_1 + ' vs ' + data.match.team_2);
+      document.getElementById('predModalSubtitle').textContent =
+        currentMatchStatus === 'closed' ? 'Results are in! See how you did.' :
+        currentMatchStatus === 'locked' ? 'Match in progress — bonus questions may be open.' :
+        'Enter your predictions below';
+
+      const now = Date.now();
+      currentPreGameQs    = currentQuestions.filter(function(q) { return !q.open_time || new Date(q.open_time).getTime() <= now; });
+      currentDuringGameQs = currentQuestions.filter(function(q) { return q.open_time  && new Date(q.open_time).getTime()  > now; });
+
+      // Show total points banner for locked/closed matches
+      if (currentMatchStatus === 'locked' || currentMatchStatus === 'closed') {
+        const scoredQs = currentQuestions.filter(function(q) {
+          return q.status === 'scored' && q.user_prediction !== null && q.user_points !== null;
+        });
+        if (scoredQs.length) {
+          const total = scoredQs.reduce(function(sum, q) { return sum + Math.round(Number(q.user_points || 0)); }, 0);
+          document.getElementById('predTotalPtsVal').textContent   = total + ' pts';
+          document.getElementById('predTotalPtsLabel').textContent = 'Your Score (' + scoredQs.length + ' of ' + currentQuestions.length + ' scored)';
+          document.getElementById('predTotalBanner').style.display = 'flex';
+        }
+      }
+
+      renderCategorySelector();
+
+    } catch (err) {
+      document.getElementById('predModalBody').innerHTML =
+        '<div class="pred-loading" style="color:#dc2626;">Could not load questions: ' + escapeHTML(err.message) + '</div>';
+    }
+  }
+
+  function closePredModal() {
+    if (successToastTimeout) { clearTimeout(successToastTimeout); successToastTimeout = null; }
+    document.getElementById('predModal').classList.remove('show');
+    document.getElementById('successToast').classList.remove('show');
+    document.body.style.overflow = '';
+    currentMatchId       = null;
+    currentQuestions     = [];
+    currentPreGameQs     = [];
+    currentDuringGameQs  = [];
+    predViewMode         = 'categories';
+    predCurrentCategory  = 'pre';
+  }
+
+  function handlePredBackBtn() {
+    if (predViewMode === 'questions') {
+      renderCategorySelector();
+    } else {
+      closePredModal();
+    }
+  }
+
+  /* ── Category selector ── */
+  function renderCategorySelector() {
+    predViewMode = 'categories';
+    const hasBonus   = currentDuringGameQs.length > 0;
+    const preCount   = currentPreGameQs.length;
+    const preEditable = currentPreGameQs.some(function(q) { return q.is_editable; });
+    const matchLocked = currentMatchStatus === 'locked' || currentMatchStatus === 'closed';
+    const preIsLocked = matchLocked && !preEditable;
+
+    document.getElementById('predModalBody').innerHTML =
+      '<div class="match-cat-selector">' +
+        '<div class="match-cat-card match-cat-pregame" onclick="selectPredCategory(\'pre\')">' +
+          '<div class="cat-card-left">' +
+            '<div class="cat-card-title">🏏 Pre-Game Questions</div>' +
+            '<div class="cat-card-sub">' + preCount + ' question' + (preCount !== 1 ? 's' : '') +
+              (preIsLocked ? ' · Predictions closed' : '') + '</div>' +
+          '</div>' +
+          '<span class="cat-card-arrow">' + (preIsLocked ? '🔒' : '›') + '</span>' +
+        '</div>' +
+        '<div class="match-cat-card match-cat-bonus' + (hasBonus ? '' : ' cat-disabled') + '"' +
+          (hasBonus ? ' onclick="selectPredCategory(\'during\')"' : '') + '>' +
+          '<div class="cat-card-left">' +
+            '<div class="cat-card-title">🎯 Bonus Questions</div>' +
+            '<div class="cat-card-sub">' + (hasBonus
+              ? currentDuringGameQs.length + ' question' + (currentDuringGameQs.length !== 1 ? 's' : '')
+              : 'Opens during the match') + '</div>' +
+          '</div>' +
+          '<span class="cat-card-arrow">' + (hasBonus ? '›' : '🔒') + '</span>' +
+        '</div>' +
+      '</div>';
+    document.getElementById('predModalFooter').style.display = 'none';
+  }
+
+  function selectPredCategory(cat) {
+    predCurrentCategory = cat;
+    predViewMode        = 'questions';
+    const qs = cat === 'pre' ? currentPreGameQs : currentDuringGameQs;
+    renderQuestionsView(qs);
+  }
+
+  function renderQuestionsView(qs) {
+    if (!qs.length) {
+      document.getElementById('predModalBody').innerHTML =
+        '<div class="pred-loading">No questions available in this section.</div>';
+      document.getElementById('predModalFooter').style.display = 'none';
+      return;
+    }
+
+    document.getElementById('predModalBody').innerHTML = qs.map(function(q) { return renderQuestionCard(q); }).join('');
+
+    document.querySelectorAll('.pred-number-input').forEach(function(inp) {
+      inp.addEventListener('input', checkAllFilled);
+    });
+
+    const hasEditable = qs.some(function(q) { return q.is_editable; });
+    const footer = document.getElementById('predModalFooter');
+    if (hasEditable) {
+      footer.style.display = 'block';
+      document.getElementById('predSubmitStatus').textContent = '';
+      checkAllFilled();
+    } else {
+      footer.style.display = 'none';
+    }
+  }
+
+  /* ── Check all editable inputs are filled ── */
+  function checkAllFilled() {
+    const inputs = document.querySelectorAll('.pred-number-input');
+    const editableInputs = Array.from(inputs).filter(function(i) { return !i.disabled; });
+    const allFilled = editableInputs.length > 0 && editableInputs.every(function(i) { return i.value.trim() !== ''; });
+    document.getElementById('predSubmitBtn').disabled = !allFilled;
+  }
+
+  function renderQuestionCard(q) {
+    const isScored    = q.status === 'scored';
+    const isEditable  = q.is_editable;
+    const hasExisting = q.user_prediction !== null;
+
+    let cardClass = 'question-card';
+    if (isScored)        cardClass += ' is-scored';
+    else if (isEditable) cardClass += ' is-open';
+    else                 cardClass += ' is-locked';
+
+    const teamDot = q.team_code
+      ? '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + escapeHTML(teamColor(q.team_code)) + ';margin-right:5px;flex-shrink:0;"></span>'
+      : '';
+
+    let inputHtml = '';
+    if (isScored) {
+      const diff    = q.user_prediction !== null ? q.user_difference : null;
+      const pts     = q.user_prediction !== null ? Math.round(Number(q.user_points || 0)) : null;
+      const isExact = diff === 0;
+      inputHtml =
+        '<div class="scored-result-grid">' +
+          '<div class="scored-stat">' +
+            '<div class="scored-stat-val">' + (q.user_prediction !== null ? q.user_prediction : '—') + '</div>' +
+            '<div class="scored-stat-label">Your Pick</div>' +
+          '</div>' +
+          '<div class="scored-stat">' +
+            '<div class="scored-stat-val">' + (q.actual_value !== null ? q.actual_value : '—') + '</div>' +
+            '<div class="scored-stat-label">Actual</div>' +
+          '</div>' +
+          '<div class="scored-stat ' + (isExact ? 'exact-call' : '') + '">' +
+            '<div class="scored-pts-val">' + (pts !== null ? pts : '—') + ' pts</div>' +
+            '<div class="scored-stat-label">' + (diff !== null ? (isExact ? '✓ Exact!' : 'Off by ' + diff) : 'No pick') + '</div>' +
+          '</div>' +
+        '</div>';
+    } 
+       else if (isEditable) {
+     
+       let placeholderText = 'Enter prediction';
+     
+       if (
+         q.question_type === 'team_final_score' ||
+         q.question_type === 'team_score_6' ||
+         q.question_type === 'team_score_12' ||
+         q.question_type === 'batter_runs'
+       ) {
+         placeholderText = 'Enter runs';
+       }
+     
+       if (q.question_type === 'bowler_wickets') {
+         placeholderText = 'Enter wickets';
+       }
+     
+       inputHtml =
+         '<div class="question-input-row">' +
+           '<input type="number" min="0" max="999" class="pred-number-input"' +
+           ' id="qinput_' + q.id + '" data-question-id="' + q.id + '"' +
+           ' value="' + (hasExisting ? q.user_prediction : '') + '"' +
+           ' placeholder="' + placeholderText + '" />' +
+           (hasExisting
+             ? '<span class="existing-pred-badge">Saved: ' + q.user_prediction + '</span>'
+             : '') +
+         '</div>';
+     
+     }
+   
+    else {
+      const lockDisplay = q.lock_reason || 'Not Scored Yet';
+      inputHtml = '<div class="lock-reason-badge">🔒 ' + escapeHTML(lockDisplay) + '</div>';
+    }
+
+    return '<div class="' + cardClass + '">' +
+      '<div class="question-text" style="display:flex;align-items:flex-start;">' +
+        teamDot + '<span>' + escapeHTML(q.question_text) + '</span>' +
+      '</div>' +
+      inputHtml +
+    '</div>';
+  }
+
+  /* ── Submit predictions ── */
+  async function submitPredictions() {
+    const u = getCurrentUser();
+    if (!u.name) { requireLogin(function() { submitPredictions(); }); return; }
+
+    const btn    = document.getElementById('predSubmitBtn');
+    const status = document.getElementById('predSubmitStatus');
+
+    const inputs = document.querySelectorAll('.pred-number-input');
+    const preds  = [];
+    for (const input of inputs) {
+      const val    = input.value.trim();
+      if (val === '') continue;
+      const numVal = parseInt(val, 10);
+      if (isNaN(numVal) || numVal < 0) {
+        status.textContent = 'Please enter valid non-negative numbers.';
+        status.className   = 'pred-submit-status error';
+        input.focus();
+        return;
+      }
+      preds.push({ question_id: Number(input.dataset.questionId), predicted_value: numVal });
+    }
+
+    if (!preds.length) {
+      status.textContent = 'Enter at least one prediction before saving.';
+      status.className   = 'pred-submit-status error';
+      return;
+    }
+
+    try {
+      btn.disabled    = true;
+      btn.textContent = 'Saving…';
+      status.textContent = '';
+      status.className   = 'pred-submit-status';
+
+      const res  = await fetch('/api/submit-closest-call-predictions', {
+        method:'POST',
+        headers:{
+          'Content-Type':'application/json',
+          'Authorization': 'Bearer ' + (localStorage.getItem('mtg_session_token') || '')
+        },
+        body: JSON.stringify({
+          closest_call_match_id: currentMatchId,
+          predictions: preds,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not save predictions.');
+
+      trackClick('cc_submit_predictions', { cc_match_id: currentMatchId, count: preds.length });
+      showSuccessToast();
+
+    } catch (err) {
+      status.textContent = err.message || 'Something went wrong. Please try again.';
+      status.className   = 'pred-submit-status error';
+      btn.disabled    = false;
+      btn.textContent = 'Save Predictions';
+    }
+  }
+
+  /* ── Success toast ── */
+  function showSuccessToast() {
+    const toast = document.getElementById('successToast');
+    toast.classList.add('show');
+    successToastTimeout = setTimeout(function() {
+      closePredModal();
+    }, 5000);
+  }
+
+  function closeSuccessToastNow() {
+    if (successToastTimeout) { clearTimeout(successToastTimeout); successToastTimeout = null; }
+    closePredModal();
+  }
+
+  /* ── Player prediction modal ── */
+  var PLAYER_PHASE_LABELS = { pre_match: 'Pre-Game', powerplay: 'Powerplay', mid_innings: 'Mid-Innings', final: 'Final' };
+  var PLAYER_PHASE_ORDER  = ['pre_match', 'powerplay', 'mid_innings', 'final'];
+
+  function handleLbRowClick(el) {
+    var uid   = Number(el.dataset.uid);
+    var uname = el.dataset.uname;
+    var mid   = el.dataset.mid ? Number(el.dataset.mid) : null;
+    openPlayerModal(uid, uname, mid);
+    trackClick('cc_player_modal_open', { user_id: uid, match_id: mid });
+  }
+
+  async function openPlayerModal(userId, userName, matchId) {
+    if (!userId) return;
+    document.getElementById('playerModal').classList.add('show');
+    document.getElementById('playerModalName').textContent = userName;
+    document.getElementById('playerModalSub').textContent  = matchId ? 'This match' : 'All matches';
+    document.getElementById('playerModalBody').innerHTML = '<div class="pred-loading">Loading…</div>';
+
+    try {
+      var url = '/api/get-closest-call-user-predictions?user_id=' + userId;
+      if (matchId) url += '&closest_call_match_id=' + matchId;
+
+      const res  = await fetch(url);
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Error');
+
+      const { matches = [], predictions = [] } = data;
+
+      if (!predictions.length) {
+        document.getElementById('playerModalBody').innerHTML = '<div class="pred-loading">No predictions found for this player.</div>';
+        return;
+      }
+
+      // Update subtitle with match name when single match
+      if (matches.length === 1) {
+        var m0 = matches[0];
+        document.getElementById('playerModalSub').textContent = m0.match_title || m0.team_1 + ' vs ' + m0.team_2;
+      } else if (matches.length > 1) {
+        document.getElementById('playerModalSub').textContent = matches.length + ' matches';
+      }
+
+      var matchMap = {};
+      matches.forEach(function(m) { matchMap[m.id] = m; });
+
+      // Group predictions by match then phase
+      var byMatch = {};
+      predictions.forEach(function(p) {
+        if (!byMatch[p.match_id]) byMatch[p.match_id] = {};
+        if (!byMatch[p.match_id][p.phase]) byMatch[p.match_id][p.phase] = [];
+        byMatch[p.match_id][p.phase].push(p);
+      });
+
+      var matchIds   = Object.keys(byMatch);
+      var multiMatch = matchIds.length > 1;
+      var html       = '';
+
+      matchIds.forEach(function(mid) {
+        var m          = matchMap[mid];
+        var matchLabel = m ? (m.match_title || m.team_1 + ' vs ' + m.team_2) : 'Match #' + mid;
+        if (multiMatch) {
+          html += '<div class="player-pred-match-title">' + escapeHTML(matchLabel) + '</div>';
+        }
+        PLAYER_PHASE_ORDER.forEach(function(phase) {
+          var preds = byMatch[mid][phase];
+          if (!preds) return;
+          preds.forEach(function(pred) {
+            var isScored = pred.question_status === 'scored';
+            var isExact  = isScored && Number(pred.difference) === 0;
+            var pts      = isScored ? Math.round(Number(pred.points_awarded || 0)) : null;
+            html +=
+              '<div class="player-pred-card">' +
+                '<div class="player-pred-question">' + escapeHTML(pred.question_text) + '</div>' +
+                '<div class="player-pred-stats">' +
+                  '<div class="player-pred-stat">' +
+                    '<div class="player-pred-stat-val">' + (pred.predicted_value !== null ? pred.predicted_value : '—') + '</div>' +
+                    '<div class="player-pred-stat-label">Their Pick</div>' +
+                  '</div>' +
+                  '<div class="player-pred-stat">' +
+                    '<div class="player-pred-stat-val">' + (isScored && pred.actual_value !== null ? pred.actual_value : '—') + '</div>' +
+                    '<div class="player-pred-stat-label">Actual</div>' +
+                  '</div>' +
+                  '<div class="player-pred-stat ' + (isExact ? 'exact' : 'pts') + '">' +
+                    '<div class="player-pred-stat-val">' + (isScored ? pts + ' pts' : '—') + '</div>' +
+                    '<div class="player-pred-stat-label">' + (isScored ? (isExact ? '✓ Exact!' : 'Off by ' + pred.difference) : 'Pending') + '</div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>';
+          });
+        });
+      });
+
+      document.getElementById('playerModalBody').innerHTML = html;
+
+    } catch (err) {
+      document.getElementById('playerModalBody').innerHTML =
+        '<div class="pred-loading" style="color:#dc2626;">Could not load predictions.</div>';
+    }
+  }
+
+  function closePlayerModal() {
+    document.getElementById('playerModal').classList.remove('show');
+  }
+
+  document.getElementById('playerModal').addEventListener('click', function(e) {
+    if (e.target === this) closePlayerModal();
+  });
+
+  /* ══════════════════════════════════════════
+     LEADERBOARD
+  ══════════════════════════════════════════ */
+
+  function lbSwitchTab(tab) {
+    lbActiveTab = tab;
+    document.getElementById('lbTabOverall').classList.toggle('active',   tab === 'overall');
+    document.getElementById('lbTabMatchWise').classList.toggle('active', tab === 'match');
+
+    const strip = document.getElementById('lbMatchStrip');
+    if (tab === 'match') {
+      strip.classList.add('show');
+      lbRenderMatchChips();
+      if (!lbSelectedMatchId && allMatches.length) {
+        const closedOrLocked = allMatches.filter(function(m) { return m.status === 'closed' || m.status === 'locked'; });
+        if (closedOrLocked.length) {
+          lbSelectMatch(closedOrLocked[0].id);
+          return;
+        }
+      }
+    } else {
+      strip.classList.remove('show');
+      lbSelectedMatchId = null;
+    }
+    lbRefresh();
+  }
+
+  function lbSelectMatch(matchId) {
+    lbSelectedMatchId = matchId;
+    document.querySelectorAll('.lb-match-chip').forEach(function(c) {
+      c.classList.toggle('active', Number(c.dataset.matchId) === matchId);
+    });
+    lbRefresh();
+  }
+
+  function lbRenderMatchChips() {
+    const strip = document.getElementById('lbMatchStrip');
+    const scored = allMatches.filter(function(m) { return m.status === 'closed' || m.status === 'locked'; });
+    if (!scored.length) {
+      strip.innerHTML = '<span style="font-size:0.8rem;color:#9ca3af;padding:8px;">No completed matches yet.</span>';
+      return;
+    }
+    strip.innerHTML = scored.map(function(m) {
+      return '<button class="lb-match-chip ' + (lbSelectedMatchId === m.id ? 'active' : '') + '"' +
+        ' data-match-id="' + m.id + '"' +
+        ' onclick="lbSelectMatch(' + m.id + '); trackClick(\'cc_lb_match_chip\', {cc_match_id: ' + m.id + '})">' +
+        escapeHTML(m.match_title || m.team_1 + ' vs ' + m.team_2) +
+        '</button>';
+    }).join('');
+  }
+
+  async function lbRefresh() {
+    const body = document.getElementById('lbBody');
+    body.innerHTML = '<div class="lb-empty">Loading…</div>';
+
+    try {
+      let url = '/api/get-closest-call-leaderboard';
+      if (lbActiveTab === 'match' && lbSelectedMatchId) {
+        url += '?closest_call_match_id=' + lbSelectedMatchId;
+      }
+      const res  = await fetch(url);
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not load leaderboard.');
+
+      const rows = data.leaderboard || [];
+      if (!rows.length) {
+        body.innerHTML = '<div class="lb-empty">No scores yet. Be the first to make predictions!</div>';
+        return;
+      }
+
+      body.innerHTML = rows.slice(0, 30).map(function(p) {
+        const rank    = p.rank;
+        const rc      = rank === 1 ? 'gold' : rank === 2 ? 'silver' : rank === 3 ? 'bronze' : '';
+        const uname   = escapeHTML(p.user_name || 'Player');
+        const total   = Math.round(Number(p.total_points || 0));
+        const exact   = Number(p.exact_calls || 0);
+        const closest = Number(p.closest_calls || 0);
+        const qs      = Number(p.questions_answered || 0);
+        const mp       = p.matches_played !== undefined ? Number(p.matches_played) : null;
+        const uid      = Number(p.user_id || 0);
+        const matchForModal = (lbActiveTab === 'match' && lbSelectedMatchId) ? lbSelectedMatchId : '';
+        return '<div class="lb-data-row lb-row-clickable"' +
+          ' data-uid="' + uid + '"' +
+          ' data-uname="' + escapeHTML(p.user_name || 'Player') + '"' +
+          ' data-mid="' + matchForModal + '"' +
+          ' onclick="handleLbRowClick(this)">' +
+          '<div class="lb-rank ' + rc + '">' + rank + '</div>' +
+          '<div>' +
+            '<div class="lb-player-name">' + uname + '</div>' +
+            '<div class="lb-player-meta">' + (mp !== null ? mp + ' match' + (mp !== 1 ? 'es' : '') : 'This match') + '</div>' +
+          '</div>' +
+          '<div class="lb-cell exact">' + exact + '</div>' +
+          '<div class="lb-cell closest">' + closest + '</div>' +
+          '<div class="lb-cell">' + qs + '</div>' +
+          '<div class="lb-total">' + total + ' pts</div>' +
+        '</div>';
+      }).join('');
+
+    } catch (err) {
+      body.innerHTML = '<div class="lb-empty" style="color:#dc2626;">Could not load leaderboard: ' + escapeHTML(err.message) + '</div>';
+    }
+  }
+
+  function lbInit() { lbRefresh(); }
+
+  /* ── Init ── */
+  loadMatches();
+</script>
+<script src="js/auth.js"></script>
+</body>
+</html>
